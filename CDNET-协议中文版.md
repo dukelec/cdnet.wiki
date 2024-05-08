@@ -1,7 +1,10 @@
 # CDNET：面向 CDBUS 的可选高层协议
 
+协议状态: 稳定 [版本 v1.0]
+
 CDBUS 包含 CDNET 数据包的帧格式如下：  
-`[src, dst, len] + [CDNET package] + [crc_l, crc_h]`
+`[src, dst, len] + [CDNET package] + [crc_l, crc_h]`  
+`[src, dst, len] + [CDNET header, payload] + [crc_l, crc_h]`
 
 ## CDNET Levels
 
@@ -132,7 +135,7 @@ CDNET 是小端模式的。
 `device_info` 的示例：  
   `M: model; S: serial id; HW: hardware version; SW: software version` ...  
 
-内容顺序不做要求，内容至少要包含 model 型号。
+内容顺序不做要求，建议内容至少包含 model 型号。
 
 
 
