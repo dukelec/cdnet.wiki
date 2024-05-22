@@ -208,13 +208,13 @@ cal crc: 0x10, addr_32, len_32  | return [0x80, crc_16] # modbus crc
 打印调试上报的目标端口号为 9，完整数据包示范：
 
 $\large{\texttt{\color{#58d68d}{fe 00 38} \{ }
-\color{#5dade2}{80 09} \{ } \color{#af7ac5}{40}
+\color{#5dade2}{80 09} \{ } \color{#af7ac5}{40} \{ }
 \color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}}$  
 $\large{\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}}$  
 $\large{\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}}$  
 $\large{\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{bb 73}}}$
 
-cdnet 用户数据首字节 <span style="font-family:monospace;color:#af7ac5;">40</span> 表示这是一个不需要对方回复的报告包（not_reply 为 1）。
+cdnet 用户数据首字节 $\large{\texttt{\color{#af7ac5}{40}}}$ 表示这是一个不需要对方回复的报告包（not_reply 为 1）。
 
 上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 $\large{\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}}$.
 
@@ -243,18 +243,15 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 
 完整数据包示范，连续上报两个 type 0 数据包：
 
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">fe 00 16</span>&nbsp;
-<span style="color:#5dade2;">80 0a</span>&nbsp; <span style="color:#af7ac5;">40</span>&nbsp;
-<span style="color:#af7ac5;">02 00 00 00 &nbsp;04 03 02 01 &nbsp;24 &nbsp;05 03 02 01 &nbsp;22 &nbsp;06 03 02 01 &nbsp;21</span>&nbsp;
-<span style="color:#58d68d;">2f cb</span>
-</p>
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">fe 00 16</span>&nbsp;
-<span style="color:#5dade2;">80 0a</span>&nbsp; <span style="color:#af7ac5;">40</span>&nbsp;
-<span style="color:#af7ac5;">08 00 00 00 &nbsp;07 03 02 01 &nbsp;20 &nbsp;09 03 02 01 &nbsp;1f &nbsp;0a 03 02 01 &nbsp;1e</span>&nbsp;
-<span style="color:#58d68d;">72 0d</span>
-</p>
+$\large{\texttt{\color{#58d68d}{fe 00 16} \{ }
+\color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
+\color{#af7ac5}{02 00 00 00 \{ } 04 03 02 01 \{ } 24}}}$  
+$\large{\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{2f cb}}}$
+
+$\large{\texttt{\color{#58d68d}{fe 00 16} \{ }
+\color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
+\color{#af7ac5}{08 00 00 00 \{ } 07 03 02 01 \{ } 20}}}$  
+$\large{\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{72 0d}}}$
 
 示范中，index 为 0，x 值是 uint32_t 型的数据，每组数据之间 x 值差值为 2，每组中有两个数据，第一个数据为 int32_t 型，譬如表示当前位置，第二个数据为 uint8_t 型，譬如表示某个电压值。
 
