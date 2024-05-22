@@ -19,11 +19,11 @@ $\large{\texttt{\color{#58d68d}{00 fe 03} \{ } \color{#5dade2}{80 01} \{ } \colo
 </p -->
 
 其中，开头 3 字节和结尾 2 字节为 cdbus 的包头包尾。  
-开头 3 字节 <span style="font-family:monospace;color:#58d68d;">00 fe 03</span> 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe）。  
-包尾 <span style="font-family:monospace;color:#58d68d;">29 f3</span> 为整包的 crc 校验值，校验算法为 modbus crc。
+开头 3 字节 $\large{\texttt{\color{#58d68d}{00 fe 03}}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe）。  
+包尾 $\large{\texttt{\color{#58d68d}{29 f3}}}$ 为整包的 crc 校验值，校验算法为 modbus crc。
 
-<span style="font-family:monospace;color:#5dade2;">80 01</span> 为 cdnet 的包头。  
-<span style="font-family:monospace;color:#af7ac5;">00</span> 为 cdnet 的用户数据。
+$\large{\texttt{\color{#5dade2}{80 01}}}$ 为 cdnet 的包头。  
+$\large{\texttt{\color{#af7ac5}{00}}}$ 为 cdnet 的用户数据。
 
 下面重点先介绍一下 cdnet 的包头，包头一般为 1 字节至 3 字节。
 
