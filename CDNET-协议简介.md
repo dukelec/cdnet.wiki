@@ -29,7 +29,7 @@ $\large{\texttt{\color{#af7ac5}{00}}}$ 为 cdnet 的用户数据。
 
 cdnet 有两个格式，分别为 Level 0 简化版通信 和 Level 1 标准版通信，由 cdnet 包头首字节的最高位 bit7 决定，为 1 表示 Level 1 标准版通信。
 
-以上命令示范，<span style="font-family:monospace;color:#5dade2;">80</span> 表示当前为 Level 1 标准版通信。
+以上命令示范， $\large{\texttt{\color{#5dade2}{80}}}$ 表示当前为 Level 1 标准版通信。
 
 Level 1 包头第一个字节的具体定义：
 
@@ -56,7 +56,7 @@ Level 1 包头第一个字节的具体定义：
 默认端口为假想的一个端口，譬如 `0xcdcd`，不额外占用 cdnet 包头空间。  
 包头尾部先追加 `src_port` 字节，后追加 `dst_port` 字节。
 
-以上命令示范，原端口为默认端口，cdnet 包头中的 <span style="font-family:monospace;color:#5dade2;">01</span> 表示目标端口为 1。
+以上命令示范，原端口为默认端口，cdnet 包头中的 $\large{\texttt{\color{#5dade2}{01}}}$ 表示目标端口为 1。
 
 这里目标端口可以理解为主命令号，1 号端口（或者说命令）对应的正是 `信息字符串查询` 的功能。
 
@@ -85,10 +85,13 @@ cdnet 协议对其内部装载的数据格式不做要求，但是为了统一�
 | [6:0]   | 状态，0 表示无错误         |
 
 
-对于最上面的例子，用户数据 <span style="font-family:monospace;color:#af7ac5;">00</span> 表示当前为一个命令请求，子命令号为 0 表示最基础的返回 `信息字符串` 功能。
+对于最上面的例子，用户数据 $\large{\texttt{\color{#af7ac5}{00}}}$ 表示当前为一个命令请求，子命令号为 0 表示最基础的返回 `信息字符串` 功能。
 
 
 接下来，设备回复给主机的完整数据包为：
+
+$\large{\texttt{\color{#58d68d}{fe 00 3f} \{ } \color{#5dade2}{82 01}  80  4d 3a 20 63 64 73 74 65 70 3b 20 53 3a 20 36 66 30}}$
+$\large{\texttt{30 38 39 30 30 30 33 35 30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35 38   \{ } \color{#58d68d}{5f ec}}}$
 
 <p style="font-family:monospace;">
 <span style="color:#58d68d;">fe 00 3f</span>&nbsp;
