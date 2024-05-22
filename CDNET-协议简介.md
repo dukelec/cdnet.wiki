@@ -133,42 +133,30 @@ $\large{\texttt{\color{#58d68d}{71 a0}}}$ 为 crc 校验。
 
 回复数据包则为：
 
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">fe 00 07</span>&nbsp;
-<span style="color:#5dade2;">82 05</span>&nbsp; <span style="color:#af7ac5;">80 &nbsp;04 03 02 01</span>&nbsp;
-<span style="color:#58d68d;">c7 c4</span>
-</p>
+$\large{\texttt{\color{#58d68d}{fe 00 07} \{ } \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80 \{ } 04 03 02 01} \{ } \color{#58d68d}{c7 c4}}}$
 
 其中，cdbus 地址有交换，cdnet 端口也有交换。  
-<span style="font-family:monospace;color:#af7ac5;">80</span> 表示当前为回复包，且没有错误发生。  
-<span style="font-family:monospace;color:#af7ac5;">04 03 02 01</span> 表示返回的寄存器的数据为 0x01020304.
+$\large{\texttt{\color{#af7ac5}{80}}}$ 表示当前为回复包，且没有错误发生。  
+$\large{\texttt{\color{#af7ac5}{04 03 02 01}}}$ 表示返回的寄存器的数据为 0x01020304.
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">00 fe 09</span>&nbsp;
-<span style="color:#5dade2;">80 05</span>&nbsp; <span style="color:#af7ac5;">20 &nbsp;24 01 &nbsp;04 03 02 01</span>&nbsp;
-<span style="color:#58d68d;">09 49</span>
-</p>
+$\large{\texttt{\color{#58d68d}{00 fe 09} \{ } \color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ } \color{#58d68d}{09 49}}}$
 
-其中 <span style="font-family:monospace;color:#af7ac5;">20</span> 为子命令 write.  
+其中 $\large{\texttt{\color{#af7ac5}{20}}}$ 为子命令 write.  
 寄存器地址 0x0124 后面直接跟需要写入的数据，数据有多少就跟多少。
 
 回复包为：
 
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">fe 00 03</span>&nbsp;
-<span style="color:#5dade2;">82 05</span>&nbsp; <span style="color:#af7ac5;">80</span>&nbsp;
-<span style="color:#58d68d;">b7 59</span>
-</p>
+$\large{\texttt{\color{#58d68d}{fe 00 03} \{ } \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ } \color{#58d68d}{b7 59}}}$
 
-<span style="font-family:monospace;color:#af7ac5;">80</span> 表示当前为回复包，且没有错误发生。  
+$\large{\texttt{\color{#af7ac5}{80}}}$ 表示当前为回复包，且没有错误发生。  
 无数据需要返回。
 
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
 具体设备可以查看具体文档，或者通过上位机软件查看寄存器定义，譬如步进电机的寄存器列表如下：
 
-<img src="img/cdbus_gui.png">
+![cdbus_gui](https://github.com/dukelec/cdnet/assets/4454365/de2151b2-34d1-4b38-b9e5-97a3bb0e5711)
 
 
 ## 寄存器快速读写
@@ -219,16 +207,16 @@ cal crc: 0x10, addr_32, len_32  | return [0x80, crc_16] # modbus crc
 
 打印调试上报的目标端口号为 9，完整数据包示范：
 
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">fe 00 38</span>&nbsp;
-<span style="color:#5dade2;">80 09</span>&nbsp; <span style="color:#af7ac5;">40</span>&nbsp;
-<span style="color:#af7ac5;">44 3a 20 61 64 63 20 63 61 6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38 2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20 63 62 20 31 36 30 38 20 31 35 36 38</span>&nbsp;
-<span style="color:#58d68d;">bb 73</span>
-</p>
+$\large{\texttt{\color{#58d68d}{fe 00 38} \{ }
+\color{#5dade2}{80 09} \{ } \color{#af7ac5}{40}
+\color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}}$  
+$\large{\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}}$  
+$\large{\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}}$  
+$\large{\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{bb 73}}}$
 
 cdnet 用户数据首字节 <span style="font-family:monospace;color:#af7ac5;">40</span> 表示这是一个不需要对方回复的报告包（not_reply 为 1）。
 
-上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 <span style="font-family:monospace;color:#af7ac5;">44 3a 20 61 ... 36 38</span>.
+上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 $\large{\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}}$.
 
 
 ## 波形调试
