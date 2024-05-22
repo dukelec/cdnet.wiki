@@ -181,9 +181,9 @@ $\large{\texttt{\color{#af7ac5}{80}}}$ 表示当前为回复包，且没有错�
 寄存器快速读写 的端口号（或命令号）是 6，CDNET 用户数据区的定义如下：
 
 ```
-write:        0x20, data_w                        | return [0x80, data_r]
-write_multi:  0x2f, data_w0, data_w1, data_w2 ... | return [0x80, data_r]
-read:         0x00                                | return [0x80, data_ro]
+write:        0x20, [data_w]                        | return [0x80, data_r]
+write_multi:  0x2f, [data_w0, data_w1, data_w2 ...] | return [0x80, data_r]
+read:         0x00                                  | return [0x80, data_ro]
 ```
 
 其中，write 为写入，子命令号后直接跟要写入的数据，返回为提前定义好的要读取的数据，譬如返回编码器位置、母线电压等数据。  
