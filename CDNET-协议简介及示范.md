@@ -307,7 +307,7 @@ hdr 格式：
 寄存器 `capture` 写 1 返回单张 jpg 图片，写 255 连续返回 jpg 图片，再次写 0 停止返回。
 
 
-## CDNET Level0 简化版协议
+## CDNET Level 0 简化版协议
 
 Level 0 只有 1 个字节的 CDNET 包头，且回复包的包头还包含了 1 个字节 CDNET 用户 payload 数据。
 
