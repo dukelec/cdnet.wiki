@@ -90,21 +90,17 @@ cdnet 协议对其内部装载的数据格式不做要求，但是为了统一�
 
 接下来，设备回复给主机的完整数据包为：
 
-$\large{\texttt{\color{#58d68d}{fe 00 3f} \{ } \color{#5dade2}{82 01}  80  4d 3a 20 63 64 73 74 65 70 3b 20 53 3a 20 36 66 30}}$
-$\large{\texttt{30 38 39 30 30 30 33 35 30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35 38   \{ } \color{#58d68d}{5f ec}}}$
+$\large{\texttt{\color{#58d68d}{fe 00 3f} \{ } \color{#5dade2}{82 01} \{ } \color{#af7ac5}{80 \{ } 4d 3a 20 63 64 73 74 65 70}}}$  
+$\large{\texttt{\color{#af7ac5}{3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35}}}$  
+$\large{\texttt{\color{#af7ac5}{30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53}}}$  
+$\large{\texttt{\color{#af7ac5}{57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36}}}$  
+$\large{\texttt{\color{#af7ac5}{32 35 38} \{ } \color{#58d68d}{5f ec}}}$
 
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">fe 00 3f</span>&nbsp;
-<span style="color:#5dade2;">82 01</span>&nbsp; <span style="color:#af7ac5;">80</span>&nbsp;
-<span style="color:#af7ac5;">4d 3a 20 63 64 73 74 65 70 3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35 30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35 38</span>&nbsp;
-<span style="color:#58d68d;">5f ec</span>
-</p>
-
-返回 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258"` 这样一个字符串，字符串的十六进制数据为 <span style="font-family:monospace;color:#af7ac5;">4d 3a 20 63 64 ... 35 38</span>.
+返回 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258"` 这样一个字符串，字符串的十六进制数据为 $\large{\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 35 38}}}$.
 
 其中，要留意 cdbus 的原地址和目标地址发生了调换。
 cdnet 的原端口和目标端口也发生了调换。
-cdnet 用户数据的首字节 <span style="font-family:monospace;color:#af7ac5;">80</span> 表示当前是一个回复包，错误状态为 0 表示没有错误。
+cdnet 用户数据的首字节 $\large{\texttt{\color{#af7ac5}{80}}}$ 表示当前是一个回复包，错误状态为 0 表示没有错误。
 
 本章节 `信息字符串查询` 的命令也不是必须要实现的，用户也可以选择把版本等信息放在下一小节的寄存器列表中，以供主机查询。只是用字符串更灵活方便，建议实现。
 
@@ -126,19 +122,14 @@ write:      0x20, offset_16 + [data] | return [0x80] on success
 
 譬如，读 0x0124 所在的 uint32_t 类型的变量的完整命令如下（也可以一次性读写多个寄存器）：
 
-
-<p style="font-family:monospace;">
-<span style="color:#58d68d;">00 fe 06</span>&nbsp;
-<span style="color:#5dade2;">80 05</span>&nbsp; <span style="color:#af7ac5;">00 &nbsp;24 01 &nbsp;04</span>&nbsp;
-<span style="color:#58d68d;">71 a0</span>
-</p>
+$\large{\texttt{\color{#58d68d}{00 fe 06} \{ } \color{#5dade2}{80 05} \{ } \color{#af7ac5}{00 \{ } 24 01 \{ } 04} \{ } \color{#58d68d}{71 a0}}}$
 
 其中：  
-<span style="font-family:monospace;color:#5dade2;">05</span> 为端口或主命令号。  
-<span style="font-family:monospace;color:#af7ac5;">00</span> 为子命令 read.  
-<span style="font-family:monospace;color:#af7ac5;">24 01</span> 为目标寄存器地址 0x0124.  
-<span style="font-family:monospace;color:#af7ac5;">04</span> 为读取 4 个字节长度.  
-<span style="font-family:monospace;color:#58d68d;">71 a0</span> 为 crc 校验。
+$\large{\texttt{\color{#5dade2}{05}}}$ 为端口或主命令号。  
+$\large{\texttt{\color{#af7ac5}{00}}}$ 为子命令 read.  
+$\large{\texttt{\color{#af7ac5}{24 01}}}$ 为目标寄存器地址 0x0124.  
+$\large{\texttt{\color{#af7ac5}{04}}}$ 为读取 4 个字节长度.  
+$\large{\texttt{\color{#58d68d}{71 a0}}}$ 为 crc 校验。
 
 回复数据包则为：
 
