@@ -20,7 +20,7 @@ $\large{\texttt{\color{#58d68d}{00 fe 03} \{ }
 </p -->
 
 其中，开头 3 字节和结尾 2 字节为 cdbus 的包头包尾。  
-开头 3 字节 $\large{\texttt{\color{#58d68d}{00 fe 03}}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe）。  
+开头 3 字节 $\large{\texttt{\color{#58d68d}{00 fe 03}}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe，地址都可以配置，特殊地址 ff 除外，ff 为广播地址）。  
 包尾 $\large{\texttt{\color{#58d68d}{29 f3}}}$ 为整包的 crc 校验值，校验算法为 modbus crc。
 
 $\large{\texttt{\color{#5dade2}{80 01}}}$ 为 cdnet 的包头。  
