@@ -12,11 +12,11 @@ cdnet 协议是 cdbus 协议的一种上层协议，cdnet 数据包做为 cdbus 
 （返回类似 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258"` 这样的字符串信息，M 表示 model 型号，S 是序列号，SW 是软件版本，这里是 git 自动生成的版本信息，tag v5.1 后的第 15 个提交，对应提交的 hash 值是 b706258. bootloader 模式下，cdstep 后面会增加 (bl) 以便上位机识别当前模式。）
 
 $\large{\texttt{\color{#58d68d}{00 fe 03} \{ } \color{#5dade2}{80 01} \{ } \color{#af7ac5}{00} \{ } \color{#58d68d}{29 f3}}}$
-<p style="font-family:monospace;">
+<!-- p style="font-family:monospace;">
 <span style="color:#58d68d;">00 fe 03</span>&nbsp;
 <span style="color:#5dade2;">80 01</span>&nbsp; <span style="color:#af7ac5;">00</span>&nbsp;
 <span style="color:#58d68d;">29 f3</span>
-</p>
+</p -->
 
 其中，开头 3 字节和结尾 2 字节为 cdbus 的包头包尾。  
 开头 3 字节 <span style="font-family:monospace;color:#58d68d;">00 fe 03</span> 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe）。  
@@ -366,7 +366,7 @@ Level0 存在一些限制，如果不满足这些限制，则不可以使用 lev
 其中 cdnet 的 header 减少为单个字节，并存放了一个字节用户 payload 数据（和 level1 相比，总共减少了 2 个字节）。
 
 
-### 更多资料
+## 更多资料
 
 CDNET-协议中文版：https://github.com/dukelec/cdnet/wiki/CDNET-协议中文版  
 CDBUS 协议：https://cdbus.org
