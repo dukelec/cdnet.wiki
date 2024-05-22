@@ -1,4 +1,4 @@
-## CDNET 协议简介
+## CDNET 协议简介及示范
 
 不同的设备，譬如步进电机、无刷电机、振动盘控制，根据用途不同，使用的协议也有所不同，但是基础格式是相同的。
 
@@ -349,8 +349,8 @@ $\large{\texttt{\color{#58d68d}{fe 00 3d} \{ }
 \color{#5dade2}{40} \{ }
 \color{#af7ac5}{4d 3a 20 63 64 73 74 65 70 3b 20}}}$  
 $\large{\texttt{\color{#af7ac5}{53 3a 20 36 66 30 30 38 39 30 30 30 33 35 30 35}}}$  
-$\large{\texttt{\color{#af7ac5}{32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a}}}$
-$\large{\texttt{\color{#af7ac5}{20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35}}}$
+$\large{\texttt{\color{#af7ac5}{32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a}}}$  
+$\large{\texttt{\color{#af7ac5}{20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35}}}$  
 $\large{\texttt{\color{#af7ac5}{38} \{ } \color{#58d68d}{f8 0a}}}$
 
 其中 cdnet 的 header 减少为单个字节，并存放了一个字节用户 payload 数据（和 level1 相比，总共减少了 2 个字节）。
