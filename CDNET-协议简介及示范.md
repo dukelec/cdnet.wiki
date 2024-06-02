@@ -90,6 +90,7 @@ CDNET 协议对其内部装载的数据格式不做要求，但是为了统一�
 
 接下来，设备回复给主机的完整数据包为：
 
+$\texttt{RX:}$  
 $\texttt{\color{#58d68d}{fe 00 3f} \{ }
 \color{#5dade2}{82 01} \{ } \color{#af7ac5}{80 \{ } 4d 3a 20 63 64 73 74 65 70}}$  
 $\texttt{\color{#af7ac5}{3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35}}$  
@@ -124,6 +125,7 @@ write:      0x20, offset_16 + [data] | return [0x80] on success
 
 譬如，读 0x0124 所在的 uint32_t 类型的变量的完整命令如下（也可以一次性读写多个寄存器）：
 
+$\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 06} \{ }
 \color{#5dade2}{80 05} \{ } \color{#af7ac5}{00 \{ } 24 01 \{ } 04} \{ }
 \color{#58d68d}{71 a0}}$
@@ -137,6 +139,7 @@ $\texttt{\color{#58d68d}{71 a0}}$ 为 crc 校验。
 
 回复数据包则为：
 
+$\texttt{RX:}$
 $\texttt{\color{#58d68d}{fe 00 07} \{ }
 \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80 \{ } 04 03 02 01} \{ }
 \color{#58d68d}{c7 c4}}$
@@ -147,6 +150,7 @@ $\texttt{\color{#af7ac5}{04 03 02 01}}$ 表示返回的寄存器的数据为 0x0
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
+$\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 09} \{ }
 \color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ }
 \color{#58d68d}{09 49}}$
@@ -156,6 +160,7 @@ $\texttt{\color{#58d68d}{00 fe 09} \{ }
 
 回复包为：
 
+$\texttt{RX:}$
 $\texttt{\color{#58d68d}{fe 00 03} \{ }
 \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
 \color{#58d68d}{b7 59}}$
@@ -217,6 +222,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x80, crc_16] # modbus crc
 
 打印调试上报的目标端口号为 9，完整数据包示范：
 
+$\texttt{TX:}$  
 $\texttt{\color{#58d68d}{fe 00 38} \{ }
 \color{#5dade2}{80 09} \{ } \color{#af7ac5}{40} \{ }
 \color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}$  
@@ -253,11 +259,13 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 
 完整数据包示范，连续上报两个 type 0 数据包：
 
+$\texttt{TX:}$  
 $\texttt{\color{#58d68d}{fe 00 16} \{ }
 \color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
 \color{#af7ac5}{02 00 00 00 \{ } 04 03 02 01 \{ } 24}}$  
 $\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{2f cb}}$
 
+$\texttt{TX:}$  
 $\texttt{\color{#58d68d}{fe 00 16} \{ }
 \color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
 \color{#af7ac5}{08 00 00 00 \{ } 07 03 02 01 \{ } 20}}$  
@@ -336,6 +344,7 @@ Level0 存在一些限制，如果不满足这些限制，则不可以使用 lev
 
 文档最开头的 信息字符串查询 的命令改为 level0 示范如下：
 
+$\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 02} \{ }
 \color{#5dade2}{01} \{ } \color{#af7ac5}{00} \{ }
 \color{#58d68d}{b5 b8}}$
@@ -344,6 +353,7 @@ $\texttt{\color{#58d68d}{00 fe 02} \{ }
 
 设备会回相应 level 的数据包，譬如完整的回复包如下：
 
+$\texttt{RX:}$  
 $\texttt{\color{#58d68d}{fe 00 3d} \{ }
 \color{#5dade2}{40} \{ }
 \color{#af7ac5}{4d 3a 20 63 64 73 74 65 70 3b 20}}$  
