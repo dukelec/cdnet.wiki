@@ -8,9 +8,10 @@
 
 CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据被 CDBUS 的包头包尾包裹，譬如下面是一条信息查询的完整命令：  
 
-$\large{\texttt{\color{#58d68d}{00 fe 03} \{ }
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 03} \{ }
 \color{#5dade2}{80 01} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{29 f3}}}$
+\color{#58d68d}{29 f3}}$
 
 <!-- p style="font-family:monospace;">
 <span style="color:#58d68d;">00 fe 03</span>&nbsp;
@@ -19,17 +20,17 @@ $\large{\texttt{\color{#58d68d}{00 fe 03} \{ }
 </p -->
 
 其中，开头 3 字节和结尾 2 字节为 CDBUS 的包头包尾。  
-开头 3 字节 $\large{\texttt{\color{#58d68d}{00 fe 03}}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe，地址都可以配置，特殊地址 ff 除外，ff 为广播地址）。  
-包尾 $\large{\texttt{\color{#58d68d}{29 f3}}}$ 为整包的 crc 校验值，校验算法为 modbus crc。
+开头 3 字节 $\texttt{\color{#58d68d}{00 fe 03}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe，地址都可以配置，特殊地址 ff 除外，ff 为广播地址）。  
+包尾 $\texttt{\color{#58d68d}{29 f3}}$ 为整包的 crc 校验值，校验算法为 modbus crc。
 
-$\large{\texttt{\color{#5dade2}{80 01}}}$ 为 CDNET 的包头。  
-$\large{\texttt{\color{#af7ac5}{00}}}$ 为 CDNET 的用户数据。
+$\texttt{\color{#5dade2}{80 01}}$ 为 CDNET 的包头。  
+$\texttt{\color{#af7ac5}{00}}$ 为 CDNET 的用户数据。
 
 下面重点先介绍一下 CDNET 的包头，包头一般为 1 字节至 3 字节。
 
 CDNET 有两个格式，分别为 Level 0 简化版通信 和 Level 1 标准版通信，由 CDNET 包头首字节的最高位 bit7 决定，为 1 表示 Level 1 标准版通信。
 
-以上命令示范， $\large{\texttt{\color{#5dade2}{80}}}$ 表示当前为 Level 1 标准版通信。
+以上命令示范， $\texttt{\color{#5dade2}{80}}$ 表示当前为 Level 1 标准版通信。
 
 Level 1 包头第一个字节的具体定义：
 
@@ -56,7 +57,7 @@ Level 1 包头第一个字节的具体定义：
 默认端口为假想的一个端口，譬如 `0xcdcd`，不额外占用 CDNET 包头空间。  
 包头尾部先追加 `src_port` 字节，后追加 `dst_port` 字节。
 
-以上命令示范，原端口为默认端口，CDNET 包头中的 $\large{\texttt{\color{#5dade2}{01}}}$ 表示目标端口为 1。
+以上命令示范，原端口为默认端口，CDNET 包头中的 $\texttt{\color{#5dade2}{01}}$ 表示目标端口为 1。
 
 这里目标端口可以理解为主命令号，1 号端口（或者说命令）对应的正是 `信息字符串查询` 的功能。
 
@@ -84,24 +85,24 @@ CDNET 协议对其内部装载的数据格式不做要求，但是为了统一�
 | [6:0]   | 状态，0 表示无错误         |
 
 
-对于最上面的例子，用户数据 $\large{\texttt{\color{#af7ac5}{00}}}$ 表示当前为一个命令请求，子命令号为 0 表示最基础的返回 `信息字符串` 功能。
+对于最上面的例子，用户数据 $\texttt{\color{#af7ac5}{00}}$ 表示当前为一个命令请求，子命令号为 0 表示最基础的返回 `信息字符串` 功能。
 
 
 接下来，设备回复给主机的完整数据包为：
 
-$\large{\texttt{\color{#58d68d}{fe 00 3f} \{ }
-\color{#5dade2}{82 01} \{ } \color{#af7ac5}{80 \{ } 4d 3a 20 63 64 73 74 65 70}}}$  
-$\large{\texttt{\color{#af7ac5}{3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35}}}$  
-$\large{\texttt{\color{#af7ac5}{30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53}}}$  
-$\large{\texttt{\color{#af7ac5}{57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36}}}$  
-$\large{\texttt{\color{#af7ac5}{32 35 38} \{ } \color{#58d68d}{5f ec}}}$
+$\texttt{\color{#58d68d}{fe 00 3f} \{ }
+\color{#5dade2}{82 01} \{ } \color{#af7ac5}{80 \{ } 4d 3a 20 63 64 73 74 65 70}}$  
+$\texttt{\color{#af7ac5}{3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35}}$  
+$\texttt{\color{#af7ac5}{30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53}}$  
+$\texttt{\color{#af7ac5}{57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36}}$  
+$\texttt{\color{#af7ac5}{32 35 38} \{ } \color{#58d68d}{5f ec}}}$
 
-返回 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258"` 这样一个字符串，字符串的十六进制数据为 $\large{\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 35 38}}}$.  
+返回 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 35 38}}$.  
 （字串内容由厂商自己定义，这里 M 表示 model 型号，S 是序列号，SW 是软件版本，是 git 自动生成的版本信息，tag v5.1 后的第 15 个提交，对应提交的 hash 值是 b706258. bootloader 模式下，cdstep 后面会增加 (bl) 以便上位机识别当前模式。）
 
 其中，要留意 CDBUS 的原地址和目标地址发生了调换。
 CDNET 的原端口和目标端口也发生了调换。
-CDNET 用户数据的首字节 $\large{\texttt{\color{#af7ac5}{80}}}$ 表示当前是一个回复包，错误状态为 0 表示没有错误。
+CDNET 用户数据的首字节 $\texttt{\color{#af7ac5}{80}}$ 表示当前是一个回复包，错误状态为 0 表示没有错误。
 
 本章节 `信息字符串查询` 的命令也不是必须要实现的，用户也可以选择把版本等信息放在下一小节的寄存器列表中，以供主机查询。只是用字符串更灵活方便，建议实现。
 
@@ -123,43 +124,43 @@ write:      0x20, offset_16 + [data] | return [0x80] on success
 
 譬如，读 0x0124 所在的 uint32_t 类型的变量的完整命令如下（也可以一次性读写多个寄存器）：
 
-$\large{\texttt{\color{#58d68d}{00 fe 06} \{ }
+$\texttt{\color{#58d68d}{00 fe 06} \{ }
 \color{#5dade2}{80 05} \{ } \color{#af7ac5}{00 \{ } 24 01 \{ } 04} \{ }
-\color{#58d68d}{71 a0}}}$
+\color{#58d68d}{71 a0}}$
 
 其中：  
-$\large{\texttt{\color{#5dade2}{05}}}$ 为端口或主命令号。  
-$\large{\texttt{\color{#af7ac5}{00}}}$ 为子命令 read.  
-$\large{\texttt{\color{#af7ac5}{24 01}}}$ 为目标寄存器地址 0x0124.  
-$\large{\texttt{\color{#af7ac5}{04}}}$ 为读取 4 个字节长度.  
-$\large{\texttt{\color{#58d68d}{71 a0}}}$ 为 crc 校验。
+$\texttt{\color{#5dade2}{05}}$ 为端口或主命令号。  
+$\texttt{\color{#af7ac5}{00}}$ 为子命令 read.  
+$\texttt{\color{#af7ac5}{24 01}}$ 为目标寄存器地址 0x0124.  
+$\texttt{\color{#af7ac5}{04}}$ 为读取 4 个字节长度.  
+$\texttt{\color{#58d68d}{71 a0}}$ 为 crc 校验。
 
 回复数据包则为：
 
-$\large{\texttt{\color{#58d68d}{fe 00 07} \{ }
+$\texttt{\color{#58d68d}{fe 00 07} \{ }
 \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{c7 c4}}}$
+\color{#58d68d}{c7 c4}}$
 
 其中，CDBUS 地址有交换，CDNET 端口也有交换。  
-$\large{\texttt{\color{#af7ac5}{80}}}$ 表示当前为回复包，且没有错误发生。  
-$\large{\texttt{\color{#af7ac5}{04 03 02 01}}}$ 表示返回的寄存器的数据为 0x01020304.
+$\texttt{\color{#af7ac5}{80}}$ 表示当前为回复包，且没有错误发生。  
+$\texttt{\color{#af7ac5}{04 03 02 01}}$ 表示返回的寄存器的数据为 0x01020304.
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
-$\large{\texttt{\color{#58d68d}{00 fe 09} \{ }
+$\texttt{\color{#58d68d}{00 fe 09} \{ }
 \color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{09 49}}}$
+\color{#58d68d}{09 49}}$
 
-其中 $\large{\texttt{\color{#af7ac5}{20}}}$ 为子命令 write.  
+其中 $\texttt{\color{#af7ac5}{20}}$ 为子命令 write.  
 寄存器地址 0x0124 后面直接跟需要写入的数据，数据有多少就跟多少。
 
 回复包为：
 
-$\large{\texttt{\color{#58d68d}{fe 00 03} \{ }
+$\texttt{\color{#58d68d}{fe 00 03} \{ }
 \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
-\color{#58d68d}{b7 59}}}$
+\color{#58d68d}{b7 59}}$
 
-$\large{\texttt{\color{#af7ac5}{80}}}$ 表示当前为回复包，且没有错误发生。  
+$\texttt{\color{#af7ac5}{80}}$ 表示当前为回复包，且没有错误发生。  
 无数据需要返回。
 
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
@@ -216,16 +217,16 @@ cal crc: 0x10, addr_32, len_32  | return [0x80, crc_16] # modbus crc
 
 打印调试上报的目标端口号为 9，完整数据包示范：
 
-$\large{\texttt{\color{#58d68d}{fe 00 38} \{ }
+$\texttt{\color{#58d68d}{fe 00 38} \{ }
 \color{#5dade2}{80 09} \{ } \color{#af7ac5}{40} \{ }
-\color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}}$  
-$\large{\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}}$  
-$\large{\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}}$  
-$\large{\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{bb 73}}}$
+\color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}$  
+$\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}$  
+$\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}$  
+$\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{bb 73}}$
 
-CDNET 用户数据首字节 $\large{\texttt{\color{#af7ac5}{40}}}$ 表示这是一个不需要对方回复的报告包（not_reply 为 1）。
+CDNET 用户数据首字节 $\texttt{\color{#af7ac5}{40}}$ 表示这是一个不需要对方回复的报告包（not_reply 为 1）。
 
-上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 $\large{\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}}$.
+上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
 
 
 ## 波形调试
@@ -252,15 +253,15 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 
 完整数据包示范，连续上报两个 type 0 数据包：
 
-$\large{\texttt{\color{#58d68d}{fe 00 16} \{ }
+$\texttt{\color{#58d68d}{fe 00 16} \{ }
 \color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
-\color{#af7ac5}{02 00 00 00 \{ } 04 03 02 01 \{ } 24}}}$  
-$\large{\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{2f cb}}}$
+\color{#af7ac5}{02 00 00 00 \{ } 04 03 02 01 \{ } 24}}$  
+$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{2f cb}}$
 
-$\large{\texttt{\color{#58d68d}{fe 00 16} \{ }
+$\texttt{\color{#58d68d}{fe 00 16} \{ }
 \color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
-\color{#af7ac5}{08 00 00 00 \{ } 07 03 02 01 \{ } 20}}}$  
-$\large{\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{72 0d}}}$
+\color{#af7ac5}{08 00 00 00 \{ } 07 03 02 01 \{ } 20}}$  
+$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{72 0d}}$
 
 示范中，index 为 0，x 值是 uint32_t 型的数据，每组数据之间 x 值差值为 2，每组中有两个数据，第一个数据为 int32_t 型，譬如表示当前位置，第二个数据为 uint8_t 型，譬如表示某个电压值。
 
@@ -335,21 +336,21 @@ Level0 存在一些限制，如果不满足这些限制，则不可以使用 lev
 
 文档最开头的 信息字符串查询 的命令改为 level0 示范如下：
 
-$\large{\texttt{\color{#58d68d}{00 fe 02} \{ }
+$\texttt{\color{#58d68d}{00 fe 02} \{ }
 \color{#5dade2}{01} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{b5 b8}}}$
+\color{#58d68d}{b5 b8}}$
 
 其中 CDNET 的 header 减少为单个字节，且表示目标端口号为 1（和 level1 相比，总共减少了 1 个字节）。
 
 设备会回相应 level 的数据包，譬如完整的回复包如下：
 
-$\large{\texttt{\color{#58d68d}{fe 00 3d} \{ }
+$\texttt{\color{#58d68d}{fe 00 3d} \{ }
 \color{#5dade2}{40} \{ }
-\color{#af7ac5}{4d 3a 20 63 64 73 74 65 70 3b 20}}}$  
-$\large{\texttt{\color{#af7ac5}{53 3a 20 36 66 30 30 38 39 30 30 30 33 35 30 35}}}$  
-$\large{\texttt{\color{#af7ac5}{32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a}}}$  
-$\large{\texttt{\color{#af7ac5}{20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35}}}$  
-$\large{\texttt{\color{#af7ac5}{38} \{ } \color{#58d68d}{f8 0a}}}$
+\color{#af7ac5}{4d 3a 20 63 64 73 74 65 70 3b 20}}$  
+$\texttt{\color{#af7ac5}{53 3a 20 36 66 30 30 38 39 30 30 30 33 35 30 35}}$  
+$\texttt{\color{#af7ac5}{32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a}}$  
+$\texttt{\color{#af7ac5}{20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35}}$  
+$\texttt{\color{#af7ac5}{38} \{ } \color{#58d68d}{f8 0a}}$
 
 其中 CDNET 的 header 减少为单个字节，并存放了一个字节用户 payload 数据（和 level1 相比，总共减少了 2 个字节）。
 
