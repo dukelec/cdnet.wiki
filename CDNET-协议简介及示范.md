@@ -6,7 +6,7 @@
 
 ## 信息字符串查询
 
-CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据被 CDBUS 的包头包尾包裹，譬如下面是一条信息查询的完整命令：  
+CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条信息字符串查询的完整命令：  
 
 $\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 03} \{ }
