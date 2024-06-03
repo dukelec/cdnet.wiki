@@ -173,6 +173,30 @@ $\texttt{\color{#af7ac5}{80}}$ 表示当前为回复包，且没有错误发生�
 
 ![cdbus_gui](https://github.com/dukelec/cdnet/assets/4454365/de2151b2-34d1-4b38-b9e5-97a3bb0e5711)
 
+譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
+
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 06} \{ }
+\color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } b8 00 \{ } 01} \{ }
+\color{#58d68d}{7b dd}}$
+
+$\texttt{RX:}$
+$\texttt{\color{#58d68d}{fe 00 03} \{ }
+\color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
+\color{#58d68d}{b7 59}}$
+
+再往 tc_pos 写入目标位置即可，譬如写入 0x01020304：
+
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 09} \{ }
+\color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } a8 00 \{ } 04 03 02 01} \{ }
+\color{#58d68d}{2b 85}}$  
+$\texttt{RX:}$
+$\texttt{\color{#58d68d}{fe 00 03} \{ }
+\color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
+\color{#58d68d}{b7 59}}$
+
+
 
 ## 寄存器快速读写
 
