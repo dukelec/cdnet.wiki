@@ -184,7 +184,7 @@ $\texttt{\color{#58d68d}{fe 00 03} \{ }
 \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
 \color{#58d68d}{b7 59}}$
 
-再往 tc_pos 写入目标位置即可，譬如写入 0x01020304：
+再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
 
 $\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 09} \{ }
