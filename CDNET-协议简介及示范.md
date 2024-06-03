@@ -178,8 +178,7 @@ $\texttt{\color{#af7ac5}{80}}$ 表示当前为回复包，且没有错误发生�
 $\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 06} \{ }
 \color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } b8 00 \{ } 01} \{ }
-\color{#58d68d}{7b dd}}$
-
+\color{#58d68d}{7b dd}}$  
 $\texttt{RX:}$
 $\texttt{\color{#58d68d}{fe 00 03} \{ }
 \color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
