@@ -142,9 +142,10 @@ CDNET 是小端模式的。
 ## CDNET 字符串地址格式
 
 ```
-             local link     unique local    multicast
-level0:       00:NN:MM
-level1:       80:NN:MM        a0:NN:MM       f0:MH:ML
+           localhost      local link     unique local    multicast
+            10:00:00
+level0:                    00:NN:MM
+level1:                    80:NN:MM        a0:NN:MM       f0:MH:ML
 ```
 
 备注：
