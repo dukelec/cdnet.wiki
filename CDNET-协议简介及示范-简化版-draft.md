@@ -9,19 +9,19 @@
 CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令：  
 
 $\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 03} \{ }
+$\texttt{\color{#58d68d}{00 fe 02} \{ }
 \color{#5dade2}{01} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{e4 78}}$
+\color{#58d68d}{b5 b8}}$
 
 <!-- p style="font-family:monospace;">
-<span style="color:#58d68d;">00 fe 03</span>&nbsp;
+<span style="color:#58d68d;">00 fe 02</span>&nbsp;
 <span style="color:#5dade2;">01</span>&nbsp; <span style="color:#af7ac5;">00</span>&nbsp;
-<span style="color:#58d68d;">e4 78</span>
+<span style="color:#58d68d;">b5 b8</span>
 </p -->
 
 其中，开头 3 字节和结尾 2 字节为 CDBUS 的包头包尾。  
-开头 3 字节 $\texttt{\color{#58d68d}{00 fe 03}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe，地址都可以配置，广播地址 ff 除外）。  
-包尾 $\texttt{\color{#58d68d}{e4 78}}$ 为整包的 crc 校验值，校验算法为 modbus crc。
+开头 3 字节 $\texttt{\color{#58d68d}{00 fe 02}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe，地址都可以配置，广播地址 ff 除外）。  
+包尾 $\texttt{\color{#58d68d}{b5 b8}}$ 为整包的 crc 校验值，校验算法为 modbus crc。
 
 $\texttt{\color{#5dade2}{01}}$ 为 CDNET 的包头。  
 $\texttt{\color{#af7ac5}{00}}$ 为 CDNET 的用户数据。
@@ -53,12 +53,12 @@ CDNET 协议对其内部装载的数据格式不做要求，但是为了统一�
 接下来，设备回复给主机的完整数据包为：
 
 $\texttt{RX:}$  
-$\texttt{\color{#58d68d}{fe 00 3f} \{ }
+$\texttt{\color{#58d68d}{fe 00 3d} \{ }
 \color{#5dade2}{40} \{ } \color{#af7ac5}{4d 3a 20 63 64 73 74 65 70}}$  
 $\texttt{\color{#af7ac5}{3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35}}$  
 $\texttt{\color{#af7ac5}{30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53}}$  
 $\texttt{\color{#af7ac5}{57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36}}$  
-$\texttt{\color{#af7ac5}{32 35 38} \{ } \color{#58d68d}{f9 48}}$
+$\texttt{\color{#af7ac5}{32 35 38} \{ } \color{#58d68d}{f8 0a}}$
 
 返回 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 35 38}}$.  
 （字串内容由厂商自己定义，这里 M 表示 model 型号，S 是序列号，SW 是软件版本，是 git 自动生成的版本信息，tag v5.1 后的第 15 个提交，对应提交的 hash 值是 b706258. bootloader 模式下，cdstep 后面会增加 (bl) 以便上位机识别当前模式。）
@@ -122,11 +122,11 @@ $\texttt{\color{#58d68d}{00 fe 09} \{ }
 回复包为：
 
 $\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
-\color{#58d68d}{b7 59}}$
+$\texttt{\color{#58d68d}{fe 00 01} \{ }
+\color{#5dade2}{40} \{ }
+\color{#58d68d}{31 ac}}$
 
-$\texttt{\color{#af7ac5}{80}}$ 表示当前为回复包，且没有错误发生。  
+$\texttt{\color{#af7ac5}{40}}$ 表示当前为回复包，且没有错误发生。  
 无数据需要返回。
 
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
@@ -298,56 +298,6 @@ hdr 格式：
 主机按顺序，把接收到的一个首包、多个中间包、一个尾包的 data 拼接起来，即为一张 jpg 图片。
 
 寄存器 `capture` 写 1 返回单张 jpg 图片，写 255 连续返回 jpg 图片，再次写 0 停止返回。
-
-
-## CDNET Level 0 简化版协议
-
-Level 0 只有 1 个字节的 CDNET 包头，且回复包的包头还包含了 1 个字节 CDNET 用户 payload 数据。
-
-#### 请求
-单字节头：
-
-| 位段   | 描述     |
-|-------- |-----------------|
-| [7]     | 总是 0：Level 0 |
-| [6]     | 总是 0：表示请求    |
-| [5:0]   | dst_port，范围 0 ~ 0x3f |
-
-#### 回复
-单字节头：
-
-| 位段   | 描述     |
-|-------- |-----------------|
-| [7]     | 总是 0：Level 0 |
-| [6]     | 总是 1：表示回复    |
-| [5:0]   | 第一个 payload 字节的低位 |
-
-第一个 payload 字节省略了位 [7:6]，它们本来应该是 `b10`。  
-例如：包头 `0x42` 意味着 payload 首字节为 `0x82`。
-
-Level0 存在一些限制，如果不满足这些限制，则不可以使用 level0 格式，譬如必须使用 默认端口号、目标端口范围比较小等。
-
-文档最开头的 信息字符串查询 的命令改为 level0 示范如下：
-
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 02} \{ }
-\color{#5dade2}{01} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{b5 b8}}$
-
-其中 CDNET 的 header 减少为单个字节，且表示目标端口号为 1（和 level1 相比，总共减少了 1 个字节）。
-
-设备会回相应 level 的数据包，譬如完整的回复包如下：
-
-$\texttt{RX:}$  
-$\texttt{\color{#58d68d}{fe 00 3d} \{ }
-\color{#5dade2}{40} \{ }
-\color{#af7ac5}{4d 3a 20 63 64 73 74 65 70 3b 20}}$  
-$\texttt{\color{#af7ac5}{53 3a 20 36 66 30 30 38 39 30 30 30 33 35 30 35}}$  
-$\texttt{\color{#af7ac5}{32 33 32 35 30 33 33 33 34 32 30 3b 20 53 57 3a}}$  
-$\texttt{\color{#af7ac5}{20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36 32 35}}$  
-$\texttt{\color{#af7ac5}{38} \{ } \color{#58d68d}{f8 0a}}$
-
-其中 CDNET 的 header 减少为单个字节，并存放了一个字节用户 payload 数据（和 level1 相比，总共减少了 2 个字节）。
 
 
 ## 更多资料
