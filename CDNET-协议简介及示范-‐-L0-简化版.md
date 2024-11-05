@@ -208,8 +208,8 @@ cal crc: 0x10, addr_32, len_32  | return [0x40, crc_16] # modbus crc
 打印调试上报的目标端口号为 9，完整数据包示范：
 
 $\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 38} \{ }
-\color{#5dade2}{80 09} \{ } \color{#af7ac5}{40} \{ }
+$\texttt{\color{#58d68d}{fe 00 37} \{ }
+\color{#5dade2}{09} \{ } \color{#af7ac5}{40} \{ }
 \color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}$  
 $\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}$  
 $\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}$  
