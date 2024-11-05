@@ -28,8 +28,8 @@ $\texttt{\color{#af7ac5}{00}}$ 为 CDNET 的用户数据。
 
 下面重点先介绍一下 CDNET 的包头，Level 0 简化版通信包头固定为 1 字节，其 bit7 固定为 0 表示 Level 0 简化版通信。
 
-包头 bit6 为 0 时，表示当前数据包是命令（或上报），包头 bit5~0 存放目标端口号（或理解为命令号、功能号）。  
-包头 bit6 为 1 时，表示当前数据包是一个回复，包头 bit5~0 存放回复的状态，bit5~4 通常用来指示是否有全局报错，譬如设备温度过高等，而 bit3~0 指示当前命令是否执行出错。
+包头 bit6 为 0 时，表示当前数据包是命令（或上报），包头 bit[5:0] 存放目标端口号（或理解为命令号、功能号）。  
+包头 bit6 为 1 时，表示当前数据包是一个回复，包头 bit[5:0] 存放回复的状态，bit[5:4] 通常用来指示是否有全局报错，譬如设备温度过高等，而 bit[3:0] 指示当前命令是否执行出错。
 
 以上命令示范， $\texttt{\color{#5dade2}{01}}$ 表示当前为一个命令，端口号（或命令号）是 1.
 
@@ -101,20 +101,20 @@ $\texttt{\color{#58d68d}{d3 c9}}$ 为 crc 校验。
 回复数据包则为：
 
 $\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 07} \{ }
-\color{#5dade2}{82 05} \{ } \color{#af7ac5}{80 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{c7 c4}}$
+$\texttt{\color{#58d68d}{fe 00 05} \{ }
+\color{#5dade2}{40} \{ } \color{#af7ac5}{04 03 02 01} \{ }
+\color{#58d68d}{fe c9}}$
 
 其中，CDBUS 地址有交换，CDNET 端口也有交换。  
-$\texttt{\color{#af7ac5}{80}}$ 表示当前为回复包，且没有错误发生。  
+$\texttt{\color{#5dade2}{40}}$ 表示当前为回复包，且没有错误发生。  
 $\texttt{\color{#af7ac5}{04 03 02 01}}$ 表示返回的寄存器的数据为 0x01020304.
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
 $\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 09} \{ }
-\color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{09 49}}$
+$\texttt{\color{#58d68d}{00 fe 08} \{ }
+\color{#5dade2}{05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ }
+\color{#58d68d}{ee 5b}}$
 
 其中 $\texttt{\color{#af7ac5}{20}}$ 为子命令 write.  
 寄存器地址 0x0124 后面直接跟需要写入的数据，数据有多少就跟多少。
@@ -126,7 +126,7 @@ $\texttt{\color{#58d68d}{fe 00 01} \{ }
 \color{#5dade2}{40} \{ }
 \color{#58d68d}{31 ac}}$
 
-$\texttt{\color{#af7ac5}{40}}$ 表示当前为回复包，且没有错误发生。  
+$\texttt{\color{#5dade2}{40}}$ 表示当前为回复包，且没有错误发生。  
 无数据需要返回。
 
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
@@ -137,24 +137,24 @@ $\texttt{\color{#af7ac5}{40}}$ 表示当前为回复包，且没有错误发生�
 譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
 
 $\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 06} \{ }
-\color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } b8 00 \{ } 01} \{ }
-\color{#58d68d}{7b dd}}$  
+$\texttt{\color{#58d68d}{00 fe 05} \{ }
+\color{#5dade2}{05} \{ } \color{#af7ac5}{20 \{ } b8 00 \{ } 01} \{ }
+\color{#58d68d}{d9 b4}}$  
 $\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
-\color{#58d68d}{b7 59}}$
+$\texttt{\color{#58d68d}{fe 00 01} \{ }
+\color{#5dade2}{40} \{ }
+\color{#58d68d}{31 ac}}$
 
 再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
 
 $\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 09} \{ }
-\color{#5dade2}{80 05} \{ } \color{#af7ac5}{20 \{ } a8 00 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{2b 85}}$  
+$\texttt{\color{#58d68d}{00 fe 08} \{ }
+\color{#5dade2}{05} \{ } \color{#af7ac5}{20 \{ } a8 00 \{ } 04 03 02 01} \{ }
+\color{#58d68d}{cc 97}}$  
 $\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{82 05} \{ } \color{#af7ac5}{80} \{ }
-\color{#58d68d}{b7 59}}$
+$\texttt{\color{#58d68d}{fe 00 01} \{ }
+\color{#5dade2}{40} \{ }
+\color{#58d68d}{31 ac}}$
 
 
 
@@ -213,7 +213,7 @@ $\texttt{\color{#58d68d}{fe 00 38} \{ }
 \color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}$  
 $\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}$  
 $\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}$  
-$\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{bb 73}}$
+$\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{b8 48}}$
 
 CDNET 用户数据首字节 $\texttt{\color{#af7ac5}{40}}$ 表示这是一个不需要对方回复的报告包（not_reply 为 1）。
 
@@ -245,16 +245,16 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 完整数据包示范，连续上报两个 type 0 数据包：
 
 $\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 16} \{ }
-\color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
+$\texttt{\color{#58d68d}{fe 00 15} \{ }
+\color{#5dade2}{0a} \{ } \color{#af7ac5}{40} \{ }
 \color{#af7ac5}{02 00 00 00 \{ } 04 03 02 01 \{ } 24}}$  
-$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{2f cb}}$
+$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{36 8c}}$
 
 $\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 16} \{ }
-\color{#5dade2}{80 0a} \{ } \color{#af7ac5}{40} \{ }
+$\texttt{\color{#58d68d}{fe 00 15} \{ }
+\color{#5dade2}{0a} \{ } \color{#af7ac5}{40} \{ }
 \color{#af7ac5}{08 00 00 00 \{ } 07 03 02 01 \{ } 20}}$  
-$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{76 e0}}$
+$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{6f a7}}$
 
 示范中，index 为 0，x 值是 uint32_t 型的数据，每组数据之间 x 值差值为 2，每组中有两个数据，第一个数据为 int32_t 型，譬如表示当前位置，第二个数据为 uint8_t 型，譬如表示某个电压值。
 
