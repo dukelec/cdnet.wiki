@@ -63,9 +63,9 @@ CDNET 的寄存器默认是真实的地址偏移，譬如 0x0124 地址有一个
 寄存器读写的端口号（或命令号）是 5，CDNET 用户数据区的定义如下：
 
 ```
-read:       0x00, offset_16, len_8   | return [0x40, data]
-read_dft:   0x01, offset_16, len_8   | return [0x40, data]
-write:      0x20, offset_16 + [data] | return [0x40] on success
+read:       0x00, offset_16, len_8   | return [0x00, data]
+read_dft:   0x01, offset_16, len_8   | return [0x00, data]
+write:      0x20, offset_16 + [data] | return [0x00] on success
 ```
 
 其中有 3 个子命令，分别为读寄存器当前值、读寄存器默认值、写寄存器。（可选：write 子命令最高位置 1 的话不回复。）
@@ -158,14 +158,12 @@ $\texttt{\color{#58d68d}{fe 00 03} \{ }
 寄存器快速读写 的端口号（或命令号）是 6，CDNET 用户数据区的定义如下：
 
 ```
-write:        0x20, [data_w]                        | return [0x40, data_r]
-write_multi:  0x2f, [data_w0, data_w1, data_w2 ...] | return [0x40, data_r]
-read:         0x00                                  | return [0x40, data_ro]
+write:        0x20, [data_w]                        | return [0x00, data_r]
+write_multi:  0x2f, [data_w0, data_w1, data_w2 ...] | return [0x00, data_r]
 ```
 
 其中，write 为写入，子命令号后直接跟要写入的数据（可仅写部分寄存器），返回为提前定义好的要读取的数据，譬如返回错误状态寄存器、编码器位置、母线电压等数据。  
 write_multi 为多轴数据合并写入，每个设备从预先定义好的偏移和长度取出自己的数据，取出的数据和 write 的定义相同，返回数据定义也相同。  
-read 命令为读取 预先定义好的数据，read 命令返回的数据和 write 命令返回的定义可以不同，因为 write 模式和 read 模式通常关注的数据不同。譬如控制电机运转用 write, 示教时用 read.
 
 （可选：write* 子命令最高位置 1 的话不回复。）
 
@@ -175,10 +173,10 @@ read 命令为读取 预先定义好的数据，read 命令返回的数据和 wr
 Flash 操作的 端口号（或命令号）是 8，CDNET 用户数据区的定义如下：
 
 ```
-erase:   0x2f, addr_32, len_32  | return [0x40] on success
-write:   0x20, addr_32 + [data] | return [0x40] on success
-read:    0x00, addr_32, len_8   | return [0x40, data]
-cal crc: 0x10, addr_32, len_32  | return [0x40, crc_16] # modbus crc
+erase:   0x2f, addr_32, len_32  | return [0x00] on success
+write:   0x20, addr_32 + [data] | return [0x00] on success
+read:    0x00, addr_32, len_8   | return [0x00, data]
+cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 ```
 
 有 4 个子命令，分别是擦除、写入、读取、和校验。（可选：write 子命令最高位置 1 的话不回复。）
