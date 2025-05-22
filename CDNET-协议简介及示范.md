@@ -158,11 +158,11 @@ $\texttt{\color{#58d68d}{fe 00 03} \{ }
 寄存器快速读写 的端口号（或命令号）是 6，CDNET 用户数据区的定义如下：
 
 ```
-write:        [data_w]                        | return [0x00, data_r]
-write_multi:  [data_w0, data_w1, data_w2 ...] | return [0x00, data_r]
+write:        [data_w]                        | return [data_r]
+write_multi:  [data_w0, data_w1, data_w2 ...] | return [data_r]
 ```
 
-其中，write 为写入，内容为要写入的数据（可仅写部分寄存器），返回 00 表示没有错误，后面跟提前定义好的要读取的数据，譬如返回编码器位置、母线电压等数据。  
+其中，write 为写入，内容为要写入的数据（可仅写部分寄存器），返回提前定义好的要读取的数据，譬如返回编码器位置、母线电压等数据，如果出错返回空包。  
 write_multi 为多轴数据合并写入，每个设备从预先定义好的偏移和长度取出自己的数据，取出的数据和 write 的定义相同，返回数据定义也相同。  
 
 可选支持：
