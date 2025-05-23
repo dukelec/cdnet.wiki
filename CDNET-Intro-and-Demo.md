@@ -83,7 +83,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 There are three subcommands:
  - read – read current value
  - read_dft – read default value
- - write – write a value (optional: if the high bit of write is set, no response is returned)
+ - write – write a value (optional: if bit7 of write is set, no response is returned)
 
 Example: Read a uint32_t at 0x0124 (multiple registers can also be accessed at once):
 
@@ -200,7 +200,7 @@ read:    0x00, addr_32, len_8   | return [0x00, data]
 cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 ```
 
-There are four subcommands: erase, write, read, and CRC check. (Optional: if the highest bit of the subcommand is set, no response will be sent.)
+There are four subcommands: erase, write, read, and CRC check. (Optional: if bit7 of the subcommand is set, no response will be sent.)
 
 The CRC check is optional — the same result can be achieved by reading back all data and comparing it, though this is less efficient.
 
