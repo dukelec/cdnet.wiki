@@ -51,7 +51,9 @@ Decoded, this is the ASCII string:
 M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258
 ```
 
-Where:
+The string format is defined by the manufacturer.
+
+This example uses the following definition:
  - M = model
  - S = serial number
  - SW = software version (git-generated: 15 commits after tag v5.1, commit hash b706258)
