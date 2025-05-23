@@ -85,7 +85,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 There are three subcommands:
  - read – read current value
  - read_dft – read default value
- - write – write a value (optional: if bit7 of write is set, no response is returned)
+ - write – write value (optional: if bit7 of write is set, no response is returned)
 
 Example: Read a uint32_t at 0x0124 (multiple registers can also be accessed at once):
 
@@ -143,7 +143,7 @@ You can check specific device documentation or view registers using the GUI tool
 
 ![cdbus_gui](https://github.com/dukelec/cdnet/assets/4454365/de2151b2-34d1-4b38-b9e5-97a3bb0e5711)
 
-To move a stepper motor:
+To rotate a stepper motor:
 
 1. Enable motor (write 1 to the state register):
 
@@ -273,7 +273,7 @@ $\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \col
 
 Here, index = 0. x is a uint32_t. Each group of data has an x increment of 2. Each group includes:
  - One int32_t value (e.g., position)
- - One uint8_t value (e.g., a voltage)
+ - One uint8_t value (e.g., voltage)
 
 The two packets include 6 groups of data total. A partial table:
 
