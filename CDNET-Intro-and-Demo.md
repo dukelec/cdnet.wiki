@@ -330,6 +330,6 @@ Writing 1 to the capture register returns one JPEG image. Writing 255 triggers c
 
 ## More Resources
 
-CDNET Protocol：https://github.com/dukelec/cdnet
-CDBUS Protocol：https://cdbus.org
+ - CDNET Protocol：https://github.com/dukelec/cdnet
+ - CDBUS Protocol：https://cdbus.org
 
