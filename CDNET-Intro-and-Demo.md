@@ -65,3 +65,102 @@ Note: the source and destination addresses (CDBUS) and ports (CDNET) are swapped
 
 This Info Query command is optional - users may also place version or ID info into registers (explained in the next section). However, using a string is more flexible and strongly recommended.
 
+
+## Register Read & Write
+
+Similar to protocols like MODBUS, CDNET also supports a register map for configuration, control, and device status queries.
+
+In CDNET, register addresses are actual memory offsets. For example, a uint32_t variable at address 0x0124 occupies 0x0124 to 0x0127.
+
+The port number (or command ID) for register access is 5. The CDNET user payload format is:
+
+```
+read:       0x00, offset_16, len_8   | return [0x00, data]
+read_dft:   0x01, offset_16, len_8   | return [0x00, data]
+write:      0x20, offset_16 + [data] | return [0x00] on success
+```
+
+There are three subcommands:
+ - read – read current value
+ - read_dft – read default value
+ - write – write a value (optional: if the high bit of write is set, no response is returned)
+
+Example: Read a uint32_t at 0x0124 (multiple registers can also be accessed at once):
+
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 06} \{ }
+\color{#5dade2}{40 05} \{ } \color{#af7ac5}{00 \{ } 24 01 \{ } 04} \{ }
+\color{#58d68d}{60 a0}}$
+
+Breakdown:  
+ - $\texttt{\color{#5dade2}{40}}$ = source port (or command sequence ID)
+ - $\texttt{\color{#5dade2}{05}}$ = destination port (main command)
+ - $\texttt{\color{#af7ac5}{00}}$ = subcommand: read
+ - $\texttt{\color{#af7ac5}{24 01}}$ = address: 0x0124
+ - $\texttt{\color{#af7ac5}{04}}$ = read 4 bytes
+ - $\texttt{\color{#58d68d}{60 a0}}$ = CRC
+
+Response:
+
+$\texttt{RX:}$
+$\texttt{\color{#58d68d}{fe 00 07} \{ }
+\color{#5dade2}{05 40} \{ }
+\color{#af7ac5}{00} \{ }
+\color{#af7ac5}{04 03 02 01} \{ }
+\color{#58d68d}{3f 87}}$
+
+ - $\texttt{\color{#af7ac5}{00}}$ = no error (The high bits typically signal global errors like over-temperature, while the low 4 bits reflect command-specific errors)
+ - $\texttt{\color{#af7ac5}{04 03 02 01}}$ = value: 0x01020304
+
+Note: CDBUS source/destination addresses and CDNET ports are swapped in the reply.
+
+
+Example: Write 0x01020304 to 0x0124:
+
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 09} \{ }
+\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ }
+\color{#58d68d}{59 4c}}$
+
+ - $\texttt{\color{#af7ac5}{20}}$ = subcommand: write
+ - The data to write follows directly after register address 0x0124, with as many bytes as needed.
+
+Response:
+
+$\texttt{RX:}$
+$\texttt{\color{#58d68d}{fe 00 03} \{ }
+\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
+\color{#58d68d}{34 40}}$
+
+ - $\texttt{\color{#af7ac5}{00}}$ success, no error
+ - No return data
+
+Each device may define different registers, but common ones typically include settings like device address, baud rate, reset, and config save.
+
+You can check specific device documentation or view registers using the GUI tool. For example, here's the register map of a stepper motor:
+
+![cdbus_gui](https://github.com/dukelec/cdnet/assets/4454365/de2151b2-34d1-4b38-b9e5-97a3bb0e5711)
+
+To move a stepper motor:
+
+1. Enable motor (write 1 to the state register):
+
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 06} \{ }
+\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } b8 00 \{ } 01} \{ }
+\color{#58d68d}{6a dd}}$  
+$\texttt{RX:}$
+$\texttt{\color{#58d68d}{fe 00 03} \{ }
+\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
+\color{#58d68d}{34 40}}$
+
+2. Write target position to tc_pos (trapezoidal motion profile), e.g., 0x01020304:
+
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 09} \{ }
+\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } a8 00 \{ } 04 03 02 01} \{ }
+\color{#58d68d}{7b 80}}$  
+$\texttt{RX:}$
+$\texttt{\color{#58d68d}{fe 00 03} \{ }
+\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
+\color{#58d68d}{34 40}}$
