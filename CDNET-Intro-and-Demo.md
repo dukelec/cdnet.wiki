@@ -291,11 +291,6 @@ Waveform configuration in the device config file would be:
 
 `"I2.iB - N, position, voltage"`
 
-其中 I 表示 x 的数据类型为 uint32_t, I 后面有数字表示 report type 为 0，数字 2 表示每组数据的 x 间隔为 2.  
-小数点后面为每组数据的定义，其中 i 表示第一个数据为 int32_t 型，B 表示第二个数据为 uint8_t 型。  
-最后的 N, position, voltage 分别为 x 轴的数据名称，以及每组中数据的名称。  
-数据类型的字母表示法参见 python struct 库文档中的 format characters 定义。
-
 Explanation:
  - I → x is a uint32_t
  - 2 → report type 0 with interval 2
