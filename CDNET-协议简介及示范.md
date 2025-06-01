@@ -121,7 +121,7 @@ $\texttt{\color{#af7ac5}{00}}$ 表示没有错误发生。
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
 具体设备可以查看具体文档，或者通过上位机软件查看寄存器定义，譬如步进电机的寄存器列表如下：
 
-![cdbus_gui](https://github.com/dukelec/cdnet/assets/4454365/de2151b2-34d1-4b38-b9e5-97a3bb0e5711)
+![p2](https://github.com/user-attachments/assets/28c738b2-f407-4227-90b8-433f8d7718a1)
 
 譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
 
