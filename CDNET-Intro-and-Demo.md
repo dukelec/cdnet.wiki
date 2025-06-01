@@ -141,7 +141,7 @@ Each device may define different registers, but common ones typically include se
 
 You can check specific device documentation or view registers using the GUI tool. For example, here's the register map of a stepper motor:
 
-![cdbus_gui](https://github.com/dukelec/cdnet/assets/4454365/de2151b2-34d1-4b38-b9e5-97a3bb0e5711)
+![p2](https://github.com/user-attachments/assets/bf2a1ec8-cdeb-43df-98e5-05018c263316)
 
 To rotate a stepper motor:
 
