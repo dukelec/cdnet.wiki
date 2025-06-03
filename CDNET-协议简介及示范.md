@@ -1,3 +1,7 @@
+**Github 颜色标注崩溃了，暂时请下载本文 pdf 版本阅读：**  
+[CDNET 协议简介及示范.pdf](https://github.com/user-attachments/files/20564230/CDNET.dukelec_cdnet.Wiki.pdf)
+
+
 不同的设备，譬如步进电机、无刷电机、振动盘控制器，根据用途不同，使用的协议也有所不同，但是基础格式是相同的。
 
 不同设备都推荐支持的两个基础协议是：设备信息查询 和 寄存器读写。
