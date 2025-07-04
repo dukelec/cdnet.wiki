@@ -127,8 +127,8 @@ $\texttt{\color{#af7ac5}{00}}$ 表示没有错误发生。
 
 $\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 06} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } b8 00 \{ } 01} \{ }
-\color{#58d68d}{6a dd}}$  
+\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } 08 01 \{ } 01} \{ }
+\color{#58d68d}{6a aa}}$  
 $\texttt{RX:}$
 $\texttt{\color{#58d68d}{fe 00 03} \{ }
 \color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
@@ -138,8 +138,8 @@ $\texttt{\color{#58d68d}{fe 00 03} \{ }
 
 $\texttt{TX:}$
 $\texttt{\color{#58d68d}{00 fe 09} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } a8 00 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{7b 80}}$  
+\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } bc 00 \{ } 04 03 02 01} \{ }
+\color{#58d68d}{78 94}}$  
 $\texttt{RX:}$
 $\texttt{\color{#58d68d}{fe 00 03} \{ }
 \color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
