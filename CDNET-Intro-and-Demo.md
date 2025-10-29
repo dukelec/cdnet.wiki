@@ -291,7 +291,12 @@ The two packets include 6 groups of data total. A partial table:
 
 Waveform configuration in the device config file would be:
 
-`"I2.iB - N, position, voltage"`
+```
+{
+  "fmt": "I2.iB",
+  "label": ["N", "position", "voltage"]
+}
+```
 
 Explanation:
  - I → x is a uint32_t
