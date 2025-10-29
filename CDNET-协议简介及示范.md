@@ -264,7 +264,12 @@ $\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \col
 
 对应 CDBUS_GUI 工具的 设备配置文件中的波形设置格式为：
 
-`"I2.iB - N, position, voltage"`
+```
+{
+  "fmt": "I2.iB",
+  "label": ["N", "position", "voltage"]
+}
+```
 
 其中 I 表示 x 的数据类型为 uint32_t, I 后面有数字表示 report type 为 0，数字 2 表示每组数据的 x 间隔为 2.  
 小数点后面为每组数据的定义，其中 i 表示第一个数据为 int32_t 型，B 表示第二个数据为 uint8_t 型。  
