@@ -236,16 +236,16 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 完整数据包示范，连续上报两个 type 0 数据包：
 
 $\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 15} \{ }
+$\texttt{\color{#58d68d}{fe 00 13} \{ }
 \color{#5dade2}{40 0a} \{ }
 \color{#af7ac5}{02 00 \{ } \{ } 04 03 02 01 \{ } 24}}$  
-$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{6a 79}}$
+$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{e2 1f}}$
 
 $\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 15} \{ }
+$\texttt{\color{#58d68d}{fe 00 13} \{ }
 \color{#5dade2}{40 0a} \{ }
 \color{#af7ac5}{08 00 \{ } \{ } 07 03 02 01 \{ } 20}}$  
-$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{8e 29}}$
+$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{06 4f}}$
 
 示范中，index 为 0，x 值是 uint16_t 型的数据，每组数据之间 x 值差值为 2，每组中有两个数据，第一个数据为 int32_t 型，譬如表示当前位置，第二个数据为 uint8_t 型，譬如表示某个电压值。
 
@@ -271,7 +271,7 @@ $\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \col
 }
 ```
 
-其中 H 表示 x 的数据类型为 uint16_t, H 后面有数字表示 report type 为 0，数字 2 表示每组数据的 x 间隔为 2.  
+其中 H 表示 x 轴的数据类型为 uint16_t, H 后面有数字表示 report type 为 0，数字 2 表示每组数据的 x 间隔为 2.  
 小数点后面为每组数据的定义，其中 i 表示第一个数据为 int32_t 型，B 表示第二个数据为 uint8_t 型。  
 最后的 N, position, voltage 分别为 x 轴的数据名称，以及每组中数据的名称。  
 数据类型的字母表示法参见 python struct 库文档中的 format characters 定义。
