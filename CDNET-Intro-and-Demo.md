@@ -260,18 +260,18 @@ The report type and the structure of each data group are configured on the host 
 Below is an example of two consecutive type-0 report packets:
 
 $\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 15} \{ }
+$\texttt{\color{#58d68d}{fe 00 13} \{ }
 \color{#5dade2}{40 0a} \{ }
-\color{#af7ac5}{02 00 00 00 \{ } \{ } 04 03 02 01 \{ } 24}}$  
-$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{44 86}}$
+\color{#af7ac5}{02 00 \{ } \{ } 04 03 02 01 \{ } 24}}$  
+$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{e2 1f}}$
 
 $\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 15} \{ }
+$\texttt{\color{#58d68d}{fe 00 13} \{ }
 \color{#5dade2}{40 0a} \{ }
-\color{#af7ac5}{08 00 00 00 \{ } \{ } 07 03 02 01 \{ } 20}}$  
-$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{1d ad}}$
+\color{#af7ac5}{08 00 \{ } \{ } 07 03 02 01 \{ } 20}}$  
+$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{06 4f}}$
 
-Here, index = 0. x is a uint32_t. Each group of data has an x increment of 2. Each group includes:
+Here, index = 0. x-axis data type is uint16_t. Each group of data has an x increment of 2. Each group includes:
  - One int32_t value (e.g., position)
  - One uint8_t value (e.g., voltage)
 
@@ -279,12 +279,12 @@ The two packets include 6 groups of data total. A partial table:
 
 | x (timestamp) | Position   | Voltage |
 |------------|---------------|------|
-| 0x00000002 | 0x01020304    | 0x24 |
-| 0x00000004 | 0x01020305    | 0x22 |
-| 0x00000006 | 0x01020306    | 0x21 |
-| 0x00000008 | 0x01020307    | 0x20 |
-| 0x0000000a | 0x01020309    | 0x1f |
-| 0x0000000c | 0x0102030a    | 0x1e |
+| 0x0002     | 0x01020304    | 0x24 |
+| 0x0004     | 0x01020305    | 0x22 |
+| 0x0006     | 0x01020306    | 0x21 |
+| 0x0008     | 0x01020307    | 0x20 |
+| 0x000a     | 0x01020309    | 0x1f |
+| 0x000c     | 0x0102030a    | 0x1e |
 
 
 #### Host-Side Configuration in CDBUS_GUI
@@ -293,13 +293,13 @@ Waveform configuration in the device config file would be:
 
 ```
 {
-  "fmt": "I2.iB",
+  "fmt": "H2.iB",
   "label": ["N", "position", "voltage"]
 }
 ```
 
 Explanation:
- - I → x is a uint32_t
+ - H → x-axis data type is uint16_t
  - 2 → report type 0 with interval 2
  - iB → each group includes an int32_t followed by a uint8_t
  - N, position, voltage → names of the X-axis and data values
