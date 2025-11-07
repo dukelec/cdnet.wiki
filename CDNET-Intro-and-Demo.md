@@ -275,7 +275,7 @@ Here, index = 0. x-axis data type is uint16_t. Each group of data has an x incre
  - One int32_t value (e.g., position)
  - One uint8_t value (e.g., voltage)
 
-The two packets include 6 groups of data total. A partial table:
+The two packets include 6 groups of data total:
 
 | x (timestamp) | Position   | Voltage |
 |------------|---------------|------|
