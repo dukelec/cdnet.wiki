@@ -40,15 +40,14 @@ $\texttt{\color{#5dade2}{40 01}}$ 为 CDNET 的包头。
 接下来，设备回复给主机的完整数据包为：
 
 $\texttt{RX:}$  
-$\texttt{\color{#58d68d}{fe 00 3e} \{ }
+$\texttt{\color{#58d68d}{fe 00 32} \{ }
 \color{#5dade2}{01 40} \{ } \color{#af7ac5}{4d 3a 20 63 64 73 74 65 70}}$  
 $\texttt{\color{#af7ac5}{3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35}}$  
 $\texttt{\color{#af7ac5}{30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53}}$  
-$\texttt{\color{#af7ac5}{57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36}}$  
-$\texttt{\color{#af7ac5}{32 35 38} \{ } \color{#58d68d}{e3 b6}}$
+$\texttt{\color{#af7ac5}{57 3a 20 76 35 2e 31} \{ } \color{#58d68d}{a5 3a}}$  
 
-返回 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 35 38}}$.  
-（字串内容由厂商自己定义，这里 M 表示 model 型号，S 是序列号，SW 是软件版本，是 git 自动生成的版本信息，tag v5.1 后的第 15 个提交，对应提交的 hash 值是 b706258. bootloader 模式下，cdstep 后面会增加 (bl) 以便上位机识别当前模式。）
+返回 `"M: cdstep; S: 6f0089000350523250333420; SW: v5.1"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 35 38}}$.  
+（字串内容由厂商自己定义，这里 M 表示 model 型号，S 是序列号，SW 是软件版本。bootloader 模式下，cdstep 后面会增加 (bl) 以便上位机识别当前模式。）
 
 其中，要留意 CDBUS 的原地址和目标地址调换了，原端口和目标端口也调换了。
 
