@@ -375,6 +375,30 @@ report:   [data]
 
 寄存器 `capture` 写 1 返回单张 jpg 图片，写 255 连续返回 jpg 图片，再次写 0 停止返回。
 
+图片文件上报示范：
+
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{fe 00 fd} \{ }
+\color{#5dade2}{50 10} \{ }
+\color{#af7ac5}{xx xx xx xx …… xx} \{ }
+\color{#58d68d}{xx xx}}$  
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{fe 00 fd} \{ }
+\color{#5dade2}{61 10} \{ }
+\color{#af7ac5}{xx xx xx xx …… xx} \{ }
+\color{#58d68d}{xx xx}}$  
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{fe 00 fd} \{ }
+\color{#5dade2}{62 10} \{ }
+\color{#af7ac5}{xx xx xx xx …… xx} \{ }
+\color{#58d68d}{xx xx}}$  
+……  
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{fe 00 xx} \{ }
+\color{#5dade2}{7x 10} \{ }
+\color{#af7ac5}{xx xx xx xx …… xx} \{ }
+\color{#58d68d}{xx xx}}$
+
 
 ## 更多资料
 
