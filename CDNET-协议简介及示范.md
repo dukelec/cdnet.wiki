@@ -92,11 +92,11 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
 
-![p5_eg1](https://github.com/user-attachments/assets/2a7c0186-72d8-4252-aca6-2de3707e9eac)
+![p5_eg1](https://github.com/user-attachments/assets/a390cfcd-8313-4e9c-8139-ba0f4b74daca)
 
 再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
 
-![p5_eg2](https://github.com/user-attachments/assets/13bedb51-1534-41dd-99fc-7eaef1cdc920)
+![p5_eg2](https://github.com/user-attachments/assets/32f32858-a41b-43d4-9c4a-9d1421f68639)
 
 
 ## 寄存器快速读写 #06
