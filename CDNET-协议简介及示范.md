@@ -92,26 +92,11 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 06} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } 08 01 \{ } 01} \{ }
-\color{#58d68d}{6a aa}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{34 40}}$
+![p5_eg1](https://github.com/user-attachments/assets/2a7c0186-72d8-4252-aca6-2de3707e9eac)
 
 再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 09} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } bc 00 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{78 94}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{34 40}}$
-
+![p5_eg2](https://github.com/user-attachments/assets/13bedb51-1534-41dd-99fc-7eaef1cdc920)
 
 
 ## 寄存器快速读写 #06
