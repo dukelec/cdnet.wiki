@@ -67,31 +67,14 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 譬如，读 0x0124 所在的 uint32_t 类型的变量的完整命令如下（也可以一次性读写多个寄存器）：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 06} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{00 \{ } 24 01 \{ } 04} \{ }
-\color{#58d68d}{60 a0}}$
+![p5_read](https://github.com/user-attachments/assets/f824f38b-3346-416b-b3b7-61dd3656fbbf)
 
-其中：  
-$\texttt{\color{#5dade2}{40}}$ 为原端口或命令序列号。  
-$\texttt{\color{#5dade2}{05}}$ 为目标端口或主命令号。  
-$\texttt{\color{#af7ac5}{00}}$ 为子命令 read.  
-$\texttt{\color{#af7ac5}{24 01}}$ 为目标寄存器地址 0x0124.  
-$\texttt{\color{#af7ac5}{04}}$ 为读取 4 个字节长度.  
-$\texttt{\color{#58d68d}{60 a0}}$ 为 crc 校验。
-
-回复数据包则为：
-
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 07} \{ }
-\color{#5dade2}{05 40} \{ }
-\color{#af7ac5}{00} \{ }
-\color{#af7ac5}{04 03 02 01} \{ }
-\color{#58d68d}{3f 87}}$
-
-其中，CDBUS 地址有交换，CDNET 端口也有交换。  
-$\texttt{\color{#af7ac5}{00}}$ 表示没有错误发生。（通常高位用来指示是否有全局报错，譬如设备温度过高等，而低 4 位指示当前命令是否执行出错）  
-$\texttt{\color{#af7ac5}{04 03 02 01}}$ 表示返回的寄存器的数据为 0x01020304.
+ - $\color{#5dade2}{①}$：目标端口为功能端口 05
+ - $\color{#af7ac5}{②}$：子命令 read
+ - $\color{#af7ac5}{③}$：目标寄存器地址 0x0124
+ - $\color{#af7ac5}{④}$：读取 4 个字节长度
+ - $\color{#af7ac5}{⑤}$：表示没有错误发生（通常高位用来指示是否有全局报错，譬如设备温度过高等，而低 4 位指示当前命令是否执行出错）
+ - $\color{#af7ac5}{⑥}$：返回的寄存器的数据为 0x01020304
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
