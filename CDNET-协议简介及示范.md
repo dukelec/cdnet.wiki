@@ -8,25 +8,21 @@
 
 ## 信息字符串查询 #01
 
-CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令：  
+CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 02} \{ }
-\color{#5dade2}{40 01} \{ }
-\color{#58d68d}{44 28}}$
+![p1](https://github.com/user-attachments/assets/bd3e94ec-f658-4617-8235-9483e6ae5133)
 
-<!-- p style="font-family:monospace;">
-<span style="color:#58d68d;">00 fe 02</span>&nbsp;
-<span style="color:#5dade2;">40 01</span>&nbsp;
-<span style="color:#58d68d;">44 28</span>
-</p -->
+ - $\color{#58d68d}{①}$：原地址
+ - $\color{#58d68d}{②}$：目标地址
+ - $\color{#58d68d}{③}$：数据包长度（不包含开头 3 字节和结尾 2 字节 CRC）
+ - $\color{#5dade2}{④}$：原端口
+ - $\color{#5dade2}{⑤}$：目标端口
+ - $\color{#58d68d}{⑥}$：CRC 校验（校验算法为 Modbus CRC，包头也参与校验）
+ - $\color{#af7ac5}{⑦}$：端口数据
 
-其中，开头 3 字节和结尾 2 字节为 CDBUS 的包头包尾。  
-开头 3 字节 $\texttt{\color{#58d68d}{00 fe 02}}$ 分别为：原地址、目标地址、数据长度（主机地址默认为 00，设备地址默认为 fe，地址都可以配置，广播地址 ff 除外）。  
-包尾 $\texttt{\color{#58d68d}{44 28}}$ 为整包的 crc 校验值，校验算法为 modbus crc。
+本文的示范，主机地址默认为 00，设备地址默认为 fe，地址都可以配置，广播地址 ff 除外。
 
-$\texttt{\color{#5dade2}{40 01}}$ 为 CDNET 的包头。  
-此包 CDNET 的用户数据为空。
+此例主机下发的命令端口数据为空。
 
 下面重点先介绍一下 CDNET 的包头，Level 0 简化版通信包头固定为 2 字节（首字节 bit7 固定为 0 表示 Level 0 简化版通信）。
 
@@ -404,3 +400,16 @@ $\texttt{\color{#58d68d}{fe 00 xx} \{ }
 CDNET-协议中文版：https://github.com/dukelec/cdnet/wiki/CDNET-协议中文版  
 CDBUS 协议：https://cdbus.org
 
+
+<!--
+$\texttt{TX:}$
+$\texttt{\color{#58d68d}{00 fe 02} \{ }
+\color{#5dade2}{40 01} \{ }
+\color{#58d68d}{44 28}}$
+-->
+
+<!-- p style="font-family:monospace;">
+<span style="color:#58d68d;">00 fe 02</span>&nbsp;
+<span style="color:#5dade2;">40 01</span>&nbsp;
+<span style="color:#58d68d;">44 28</span>
+</p -->
