@@ -78,23 +78,12 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 09} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{59 4c}}$
+![p5_write](https://github.com/user-attachments/assets/84f6db20-0ad5-47eb-92b7-6b164752bcc1)
 
-其中 $\texttt{\color{#af7ac5}{20}}$ 为子命令 write.  
-寄存器地址 0x0124 后面直接跟需要写入的数据，数据有多少就跟多少。
-
-回复包为：
-
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{34 40}}$
-
-$\texttt{\color{#af7ac5}{00}}$ 表示没有错误发生。  
-无数据需要返回。
+ - $\color{#af7ac5}{①}$：子命令 write
+ - $\color{#af7ac5}{②}$：目标寄存器地址 0x0124
+ - $\color{#af7ac5}{③}$：写入不定长度数据，此处数据为 0x01020304
+ - $\color{#af7ac5}{④}$：表示没有错误发生
 
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
 具体设备可以查看具体文档，或者通过上位机软件查看寄存器定义，譬如步进电机的寄存器列表如下：
