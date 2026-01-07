@@ -54,7 +54,7 @@ CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 
 
 CDNET 的寄存器默认是真实的地址偏移，譬如 0x0124 地址有一个 uint32_t 类型的变量，那么 0x0124 ~ 0x0127（包含）都属于这个变量。
 
-寄存器读写的端口号（或命令号）是 05，CDNET payload 数据的定义如下：
+寄存器读写的端口号是 05，CDNET payload 数据的定义如下：
 
 ```
 read:       0x00, offset_16, len_8   | return [0x00, data]
@@ -106,7 +106,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 快速读写的目标寄存器地址可以通过代码写死，或者通过上一小节的寄存器读写功能来提前配置（譬如上图 qxchg 相关配置，可以配置同时读写不连续的寄存器，qxchg 为 quick exchange 的缩写）。
 
-寄存器快速读写 的端口号（或命令号）是 06，CDNET payload 数据的定义如下：
+寄存器快速读写 的端口号是 06，CDNET payload 数据的定义如下：
 
 ```
 write:        [data_w]                        | return [data_r]
@@ -145,7 +145,7 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 
 ## IAP 固件升级 #08
 
-Flash 操作的 端口号（或命令号）是 08，CDNET payload 数据的定义如下：
+Flash 操作的 端口号是 08，CDNET payload 数据的定义如下：
 
 ```
 erase:   0x2f, addr_32, len_32  | return [0x00] on success
