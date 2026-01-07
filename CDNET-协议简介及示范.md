@@ -166,47 +166,20 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 擦除命令示范，擦除从 0x08006000 开始，长度 0x00000800 (2KBytes):
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 0b} \{ }
-\color{#5dade2}{40 08} \{ } \color{#af7ac5}{2f \{ } 00 60 00 08 \{ } 00 08 00 00} \{ }
-\color{#58d68d}{14 ba}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{08 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{a5 83}}$
+![p8_erase](https://github.com/user-attachments/assets/335c18e2-d92e-4f62-90bf-303bf1876479)
 
 写数据示范，写 0x01 ~ 0x08 共 8 字节数据到地址 0x08006000（IAP 升级通常读写 128 字节）：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 0f} \{ }
-\color{#5dade2}{40 08} \{ } \color{#af7ac5}{20 \{ } 00 60 00 08 \{ } 01 02 03 04 05 06 07 08} \{ }
-\color{#58d68d}{4b dd}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{08 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{a5 83}}$
+![p8_write](https://github.com/user-attachments/assets/2bdc524e-877f-467a-9279-ab650d7e0ba6)
 
 读数据示范：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 08} \{ }
-\color{#5dade2}{40 08} \{ } \color{#af7ac5}{00 \{ } 00 60 00 08 \{ } 08} \{ }
-\color{#58d68d}{90 e4}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 0b} \{ }
-\color{#5dade2}{08 40} \{ } \color{#af7ac5}{00 \{ } 01 02 03 04 05 06 07 08} \{ }
-\color{#58d68d}{69 94}}$
+![p8_read](https://github.com/user-attachments/assets/15344357-ae21-45a8-895c-e5139e84924f)
 
 读 crc 校验示范：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 08} \{ }
-\color{#5dade2}{40 08} \{ } \color{#af7ac5}{10 \{ } 00 60 00 08 \{ } 08} \{ }
-\color{#58d68d}{92 74}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 05} \{ }
-\color{#5dade2}{08 40} \{ } \color{#af7ac5}{00 \{ } b0 cf} \{ }
-\color{#58d68d}{0f 03}}$
+![p8_crc](https://github.com/user-attachments/assets/cb9cfe34-f6d0-4636-b57b-660cb01ebcf4)
+
 
 数据 `01 02 03 04 05 06 07 08` 的 crc 为 0xcfb0
 
