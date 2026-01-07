@@ -2,8 +2,6 @@ Different devices - such as stepper motors, brushless motors, and vibratory bowl
 
 Two basic protocols recommended for all device types are: `Device Info Query` and `Register Read/Write`.
 
-This document focuses on these two functions to introduce the details of the CDNET protocol.
-
 Only Level 0 of the protocol is demonstrated here. Level 0 is sufficient for most common use cases.
 
 ## Info String Query #01
