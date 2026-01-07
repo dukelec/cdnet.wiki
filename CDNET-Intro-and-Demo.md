@@ -102,7 +102,7 @@ To rotate a stepper motor:
 
 ![_p5_eg1](https://github.com/user-attachments/assets/d469bd61-8ecb-4817-b1f3-513b8c2f8e3b)
 
-2. Write target position to tc_pos (where tc stands for trapezoidal curve), e.g., 0x01020304:
+2. Write target position to tc_pos (tc: trapezoidal curve), e.g., 0x01020304:
 
 ![_p5_eg2](https://github.com/user-attachments/assets/257e33a7-43ad-4771-b16d-22eebcdadd7a)
 
