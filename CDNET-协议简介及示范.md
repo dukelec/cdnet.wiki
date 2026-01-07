@@ -282,9 +282,9 @@ report:   [data]
 
 ![_p10_pic](https://github.com/user-attachments/assets/16dae1e2-1cda-4eff-92d5-7dad7a521155)
 
- - $\color{#58d68d}{①}$：原端口
- - $\color{#58d68d}{②}$：目标端口为功能端口 0x10
- - $\color{#58d68d}{③}$：jpg 文件内容
+ - $\color{#5dade2}{①}$：原端口
+ - $\color{#5dade2}{②}$：目标端口为功能端口 0x10
+ - $\color{#af7ac5}{③}$：jpg 文件内容
 
 ## 更多资料
 
