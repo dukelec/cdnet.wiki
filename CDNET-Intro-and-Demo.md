@@ -220,7 +220,7 @@ The debug print target port number is 09. Example data packet:
 
 ![_p9_dbg](https://github.com/user-attachments/assets/82197f80-54a1-4afe-a931-45760b67046d)
 
- - $\color{#5dade2}{①}$：目标端口为功能端口 09
+ - $\color{#5dade2}{①}$：Destination port is function port 09
  - $\color{#af7ac5}{②}$：Reports the string `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"`, whose hexadecimal representation is $\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
 
 
