@@ -8,7 +8,7 @@
 
 ## 信息字符串查询 #01
 
-CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令：
+CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令（M 为主机，S 为从机）：
 
 ![_p1](https://github.com/user-attachments/assets/9aadc511-9e6f-4f01-b9fc-cc970e43b286)
 
