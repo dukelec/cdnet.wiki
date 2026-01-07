@@ -163,7 +163,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 这里操作的地址是 flash 真实地址，用户可以在 bootloader 固件中，通过此命令更新 app 固件，或者是在 app 固件中更新 bootloader.  
 除了固件升级，此命令还可以用来读写 flash 中的配置表等数据。
 
-此命涉及的 flash 数据默认是没有加密的，如果需要加密，协议可以不变，或者增加加密版的子命令。
+此命涉及的 flash 数据可以是非加密的，也可以是加密过的。
 
 擦除命令示范：
 
