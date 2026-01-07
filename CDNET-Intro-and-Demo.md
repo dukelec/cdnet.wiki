@@ -153,9 +153,9 @@ Dual-axis target position and speed write command example:
  - $\color{#af7ac5}{⑤⑥⑦}$：The response format is the same as the single-axis packet (all responses use unicast addresses; in this example, the two axes have addresses 0x01 and 0x02, respectively)
 
 
-## IAP Firmware Upgrade
+## IAP Firmware Upgrade #08
 
-The port number (or command ID) for flash operations is 8. The CDNET user data format is as follows:
+The port number (or command ID) for flash operations is 08. The CDNET user data format is as follows:
 
 ```
 erase:   0x2f, addr_32, len_32  | return [0x00] on success
@@ -171,33 +171,62 @@ The CRC check is optional — the same result can be achieved by reading back al
 The address used in these operations is the actual flash address. This command can be used in the bootloader to update the application firmware, or in the application to update the bootloader.  
 In addition to firmware updates, this command can also be used to read or write configuration data stored in flash.
 
-By default, flash data accessed through this command is not encrypted. If encryption is required, the protocol can remain unchanged or extended with encrypted variants of the subcommands.
+The flash data involved in this command can be either unencrypted or encrypted.
+
+Erase command example:
+
+![_p8_erase](https://github.com/user-attachments/assets/6b31084d-8f05-4dce-8210-f27e689c0080)
+
+ - $\color{#5dade2}{①}$：Destination port is function port 08
+ - $\color{#af7ac5}{②}$：Subcommand erase
+ - $\color{#af7ac5}{③}$：Erase address 0x08006000
+ - $\color{#af7ac5}{④}$：Length 0x00000800 (2 KBytes)
+ - $\color{#af7ac5}{⑤}$：0 indicates no error occurred
+
+Write data example:
+
+![_p8_write](https://github.com/user-attachments/assets/754e10fe-bc11-4765-a6c1-3943e8a8fa52)
+
+ - $\color{#af7ac5}{①}$：Subcommand write data
+ - $\color{#af7ac5}{②}$：Write address 0x08006000
+ - $\color{#af7ac5}{③}$：Writing 8 bytes of data 0x01 ~ 0x08 (IAP upgrades usually read/write 128 bytes at one time)
+ - $\color{#af7ac5}{④}$：0 indicates no error occurred
+
+Read data example:
+
+![_p8_read](https://github.com/user-attachments/assets/1b34fe54-05fe-4cef-895c-2c7d9baf268f)
+
+ - $\color{#af7ac5}{①}$：Subcommand read data
+ - $\color{#af7ac5}{②}$：Read address 0x08006000
+ - $\color{#af7ac5}{③}$：Length of data to read
+ - $\color{#af7ac5}{④}$：0 indicates no error occurred
+ - $\color{#af7ac5}{⑤}$：Read data: 0x01 ~ 0x08 (8 bytes)
+
+Read CRC check example:
+
+![_p8_crc](https://github.com/user-attachments/assets/797867b1-c005-4adb-8bbc-67378a4d0f3f)
+
+ - $\color{#af7ac5}{①}$：Subcommand CRC check
+ - $\color{#af7ac5}{②}$：Check address 0x08006000
+ - $\color{#af7ac5}{③}$：Length of data to check
+ - $\color{#af7ac5}{④}$：0 indicates no error occurred
+ - $\color{#af7ac5}{⑤}$：CRC value; for data `01 02 03 04 05 06 07 08`, CRC = 0xcfb0
 
 
-## Debug Printing
+## Debug Printing #09
 
 Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging. In such cases, debug logs can be sent over the user serial interface. The user application should either tolerate or disable such output.  
 (Alternatively, a filter can be added between the host MCU and the target device to route debug messages to a separate debugging tool.)
 
 The debug print target port number is 9. Example data packet:
 
-$\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 37} \{ }
-\color{#5dade2}{40 09} \{ }
-\color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}$  
-$\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}$  
-$\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}$  
-$\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{00 d2}}$
+![_p9_dbg](https://github.com/user-attachments/assets/82197f80-54a1-4afe-a931-45760b67046d)
 
-Port 9 does not send any response.
-
-For example, a debug message like:
-`"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"`
-would be transmitted as the following hex data:
-$\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
+ - $\color{#5dade2}{①}$：目标端口为功能端口 09
+ - $\color{#af7ac5}{②}$：Reports the string `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"`, whose hexadecimal representation is $\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
 
 
-## Waveform Debugging
+## Waveform Debugging #09
 
 In addition to serial printing, waveform visualization is often needed to debug motor control loops (e.g., current, speed, and position loops).
 
@@ -208,7 +237,7 @@ report type 0:   x, d1,d2,d3, d1,d2,d3 ...
 report type 1:   x,d1,d2,d3, x,d1,d2,d3 ...
 ```
 
-Port 0x0A does not have a response. The lower 4 bits of the port number specify the waveform index. For example, index 0 might represent current loop data, and index 1 might represent speed loop data, corresponding to different waveform windows on the host side.
+The lower 4 bits of the port number specify the waveform index. For example, index 0 might represent current loop data, and index 1 might represent speed loop data, corresponding to different waveform windows on the host side.
 
 x is the timestamp for the waveform, used as the X-axis on the plot. For example, with a 20kHz current loop, x increments by 1 each loop cycle.
 
@@ -221,21 +250,14 @@ The report type and the structure of each data group are configured on the host 
 #### Example
 Below is an example of two consecutive type-0 report packets:
 
-$\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 13} \{ }
-\color{#5dade2}{40 0a} \{ }
-\color{#af7ac5}{02 00 \{ } \{ } 04 03 02 01 \{ } 24}}$  
-$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{e2 1f}}$
+![_pa_plot](https://github.com/user-attachments/assets/763ecf3f-1c98-433a-ad72-d33e78f64fbc)
 
-$\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 13} \{ }
-\color{#5dade2}{40 0a} \{ }
-\color{#af7ac5}{08 00 \{ } \{ } 07 03 02 01 \{ } 20}}$  
-$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{06 4f}}$
-
-Here, index = 0. x-axis data type is uint16_t. Each group of data has an x increment of 2. Each group includes:
- - One int32_t value (e.g., position)
- - One uint8_t value (e.g., voltage)
+ - $\color{#5dade2}{①}$：The lower 4 bits of the source port store the waveform index; in this example, the index is 0
+ - $\color{#5dade2}{②}$：Destination port is function port 0a
+ - $\color{#af7ac5}{③}$：x values are uint16_t; in this example, the difference between consecutive x values is 2
+ - $\color{#af7ac5}{④⑤⑥}$：Each group includes:
+  * One int32_t value (e.g., position)
+  * One uint8_t value (e.g., voltage)
 
 The two packets include 6 groups of data total:
 
@@ -249,27 +271,7 @@ The two packets include 6 groups of data total:
 | 0x000c     | 0x0102030a    | 0x1e |
 
 
-#### Host-Side Configuration in CDBUS_GUI
-
-Waveform configuration in the device config file would be:
-
-```
-{
-  "fmt": "H2.iB",
-  "label": ["N", "position", "voltage"]
-}
-```
-
-Explanation:
- - H → x-axis data type is uint16_t
- - 2 → report type 0 with interval 2
- - iB → each group includes an int32_t followed by a uint8_t
- - N, position, voltage → names of the X-axis and data values
-
-Refer to the Python struct module documentation for format character details.
-
-
-## CDCAM Image Reporting Format
+## CDCAM Image Reporting Format #10
 
 The target port number for image reporting is 0x10. The CDNET user data format is:
 
@@ -290,6 +292,14 @@ Bits [3:0]: packet index (starting from 0, incrementing by 1)
 The host reconstructs a full JPEG image by concatenating data from one first packet, zero or more middle packets, and one last packet.
 
 Writing 1 to the capture register returns one JPEG image. Writing 255 triggers continuous image streaming; writing 0 again stops the stream.
+
+Image file upload example:
+
+![_p10_pic](https://github.com/user-attachments/assets/16dae1e2-1cda-4eff-92d5-7dad7a521155)
+
+ - $\color{#5dade2}{①}$：Source port
+ - $\color{#5dade2}{②}$：Destination port is function port 0x10
+ - $\color{#af7ac5}{③}$：JPG file content
 
 
 ## More Resources
