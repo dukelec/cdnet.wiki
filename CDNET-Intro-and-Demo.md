@@ -57,7 +57,7 @@ Similar to protocols like MODBUS, CDNET also supports a register map for configu
 
 In CDNET, register addresses are actual memory offsets. For example, a uint32_t variable at address 0x0124 occupies 0x0124 to 0x0127.
 
-The port number (or command ID) for register access is 05. The CDNET payload format is:
+The port number for register access is 05. The CDNET payload format is:
 
 ```
 read:       0x00, offset_16, len_8   | return [0x00, data]
@@ -115,7 +115,7 @@ This feature is optional and not required for applications that don’t need hig
 
 The target registers for fast read/write can be hardcoded or configured in advance using standard register access (see previous section). For example, the qxchg settings (short for quick exchange) allow configuration of multiple non-contiguous registers for simultaneous read/write.
 
-The port number (or command ID) for fast register read/write is 06. The CDNET payload format is as follows:
+The port number for fast register read/write is 06. The CDNET payload format is as follows:
 
 ```
 write:        [data_w]                        | return [data_r]
@@ -153,7 +153,7 @@ Dual-axis target position and speed write command example:
 
 ## IAP Firmware Upgrade #08
 
-The port number (or command ID) for flash operations is 08. The CDNET payload format is as follows:
+The port number for flash operations is 08. The CDNET payload format is as follows:
 
 ```
 erase:   0x2f, addr_32, len_32  | return [0x00] on success
@@ -169,7 +169,7 @@ The CRC check is optional — the same result can be achieved by reading back al
 The address used in these operations is the actual flash address. This command can be used in the bootloader to update the application firmware, or in the application to update the bootloader.  
 In addition to firmware updates, this command can also be used to read or write configuration data stored in flash.
 
-The flash data involved in this command can be either unencrypted or encrypted.
+The flash data involved in this command can be either plaintext or encrypted.
 
 Erase command example:
 
