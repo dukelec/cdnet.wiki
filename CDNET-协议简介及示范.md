@@ -73,7 +73,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
  - $\color{#af7ac5}{②}$：子命令 read
  - $\color{#af7ac5}{③}$：目标寄存器地址 0x0124
  - $\color{#af7ac5}{④}$：读取 4 个字节长度
- - $\color{#af7ac5}{⑤}$：表示没有错误发生（通常高位用来指示是否有全局报错，譬如设备温度过高等，而低 4 位指示当前命令是否执行出错）
+ - $\color{#af7ac5}{⑤}$：0 表示没有错误发生（通常高位用来指示是否有全局报错，譬如设备温度过高等，而低 4 位指示当前命令是否执行出错）
  - $\color{#af7ac5}{⑥}$：返回的寄存器的数据为 0x01020304
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
@@ -83,7 +83,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
  - $\color{#af7ac5}{①}$：子命令 write
  - $\color{#af7ac5}{②}$：目标寄存器地址 0x0124
  - $\color{#af7ac5}{③}$：写入不定长度数据，此处数据为 0x01020304
- - $\color{#af7ac5}{④}$：表示没有错误发生
+ - $\color{#af7ac5}{④}$：0 表示没有错误发生
 
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
 具体设备可以查看具体文档，或者通过上位机软件查看寄存器定义，譬如步进电机的寄存器列表如下：
@@ -172,7 +172,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{②}$：子命令擦除
  - $\color{#af7ac5}{③}$：擦除地址 0x08006000
  - $\color{#af7ac5}{④}$：长度 0x00000800 (2KBytes)
- - $\color{#af7ac5}{⑤}$：表示没有错误发生
+ - $\color{#af7ac5}{⑤}$：0 表示没有错误发生
 
 写数据示范：
 
@@ -181,7 +181,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{①}$：子命令写数据
  - $\color{#af7ac5}{②}$：写地址 0x08006000
  - $\color{#af7ac5}{③}$：写入 0x01 ~ 0x08 共 8 字节数据（IAP 升级通常读写 128 字节）
- - $\color{#af7ac5}{④}$：表示没有错误发生
+ - $\color{#af7ac5}{④}$：0 表示没有错误发生
 
 读数据示范：
 
@@ -190,7 +190,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{①}$：子命令读数据
  - $\color{#af7ac5}{②}$：读地址 0x08006000
  - $\color{#af7ac5}{③}$：读数据长度
- - $\color{#af7ac5}{④}$：表示没有错误发生
+ - $\color{#af7ac5}{④}$：0 表示没有错误发生
  - $\color{#af7ac5}{⑤}$：读到 0x01 ~ 0x08 共 8 字节数据
 
 读 crc 校验示范：
@@ -200,7 +200,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{①}$：子命令 crc 校验
  - $\color{#af7ac5}{②}$：校验地址 0x08006000
  - $\color{#af7ac5}{③}$：校验数据长度
- - $\color{#af7ac5}{④}$：表示没有错误发生
+ - $\color{#af7ac5}{④}$：0 表示没有错误发生
  - $\color{#af7ac5}{⑤}$：校验值，数据 `01 02 03 04 05 06 07 08` 的 crc 为 0xcfb0
 
 
@@ -282,6 +282,9 @@ report:   [data]
 
 ![_p10_pic](https://github.com/user-attachments/assets/16dae1e2-1cda-4eff-92d5-7dad7a521155)
 
+ - $\color{#58d68d}{①}$：原端口
+ - $\color{#58d68d}{②}$：目标端口为功能端口 0x10
+ - $\color{#58d68d}{③}$：jpg 文件内容
 
 ## 更多资料
 
