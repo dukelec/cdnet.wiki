@@ -104,7 +104,7 @@ To rotate a stepper motor:
 
 2. Write target position to tc_pos (tc: trapezoidal curve), e.g., 0x01020304:
 
-![_p5_eg2](https://github.com/user-attachments/assets/257e33a7-43ad-4771-b16d-22eebcdadd7a)
+![_p5_eg2](https://github.com/user-attachments/assets/bfc8e9a3-0c29-4d77-a20b-4b64a04569d8)
 
 
 ## Fast Register Read/Write #06
