@@ -6,75 +6,60 @@ This document focuses on these two functions to introduce the details of the CDN
 
 Only Level 0 of the protocol is demonstrated here. Level 0 is sufficient for most common use cases.
 
-## Info String Query
+## Info String Query #01
 
 The CDNET protocol is an upper-layer protocol built on CDBUS. CDNET packets are carried within CDBUS data frames.  
-For example, here is a full command to query the device's info string:
+For example, here is a full command to query the device's info string (M denotes the master, and S denotes the slave):
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 02} \{ }
-\color{#5dade2}{40 01} \{ }
-\color{#58d68d}{44 28}}$
+![_p1](https://github.com/user-attachments/assets/77567a50-b662-4377-bda2-dd1ae588c06f)
 
-<!-- p style="font-family:monospace;">
-<span style="color:#58d68d;">00 fe 02</span>&nbsp;
-<span style="color:#5dade2;">40 01</span>&nbsp;
-<span style="color:#58d68d;">44 28</span>
-</p -->
+ - $\color{#58d68d}{①}$：Source address
+ - $\color{#58d68d}{②}$：Destination address
+ - $\color{#58d68d}{③}$：Packet length (excluding the first 3 bytes and the last 2-byte CRC)
+ - $\color{#5dade2}{④}$：Source port
+ - $\color{#5dade2}{⑤}$：Destination port
+ - $\color{#58d68d}{⑥}$：CRC check (Modbus CRC; header included)
+ - $\color{#af7ac5}{⑦}$：Port data
 
+#### Address Description
 
-The first 3 bytes ($\texttt{\color{#58d68d}{00 fe 02}}$) and the last 2 bytes ($\texttt{\color{#58d68d}{44 28}}$) are part of the CDBUS frame:
- - $\texttt{\color{#58d68d}{00}}$ = host address (default)
- - $\texttt{\color{#58d68d}{fe}}$ = device address (default, configurable; broadcast address is ff)
- - $\texttt{\color{#58d68d}{02}}$ = data length
- - $\texttt{\color{#58d68d}{44 28}}$ = CRC checksum (MODBUS CRC)
+All addresses except the broadcast address ff are normal unicast addresses.
+(If multicast is used, any normal address may be assigned as a multicast address.)
 
-The CDNET L0 packet is $\texttt{\color{#5dade2}{40 01}}$, with:
- - $\texttt{\color{#5dade2}{40}}$ = source port (for CDNET Level 0, bit 7 is always 0)
- - $\texttt{\color{#5dade2}{01}}$ = destination port (command ID) (bit 7 is reserved as 0)
+In all examples in this document, the host address defaults to 00, and the device address defaults to fe.
 
-This command has no user data. It simply asks port 01 (Info Query command) for a response.  
-The source port 0x40 can be any value and is often treated as a command sequence ID. Using values ≥ 0x40 is recommended.
+In responses, the source and destination addresses are swapped. For broadcast or multicast packets, the response source address is the responder’s unicast address.
 
-The device replies with:
+#### Port Description
 
-$\texttt{RX:}$  
-$\texttt{\color{#58d68d}{fe 00 3e} \{ }
-\color{#5dade2}{01 40} \{ } \color{#af7ac5}{4d 3a 20 63 64 73 74 65 70}}$  
-$\texttt{\color{#af7ac5}{3b 20 53 3a 20 36 66 30 30 38 39 30 30 30 33 35}}$  
-$\texttt{\color{#af7ac5}{30 35 32 33 32 35 30 33 33 33 34 32 30 3b 20 53}}$  
-$\texttt{\color{#af7ac5}{57 3a 20 76 35 2e 31 2d 31 35 2d 67 62 37 30 36}}$  
-$\texttt{\color{#af7ac5}{32 35 38} \{ } \color{#58d68d}{e3 b6}}$
+The MSB of both the source port and destination port is fixed to 0 (corresponding to Level 0 simplified communication).
 
-Decoded, this is the ASCII string:  
-```
-M: cdstep; S: 6f0089000350523250333420; SW: v5.1-15-gb706258
-```
+For transmitted commands, the source port is a temporary port (default ≥ 0x40) and may change for each transmission.  
+(To reduce protocol overhead, some function ports select different behaviors based on certain bits of the temporary port; see the description of each function port for details.)
 
-The string format is defined by the manufacturer.
+For transmitted commands, the destination port is a function port (default < 0x40). For example, port 01 corresponds to the information string query function.
 
-This example uses the following definition:
- - M = model
- - S = serial number
- - SW = software version (git-generated: 15 commits after tag v5.1, commit hash b706258)
+In responses, the source and destination ports are swapped.
 
-The hexadecimal representation of the string is:  
-$\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 35 38}}$.
+#### Port Data
 
-In bootloader mode, `(bl)` is added to the model name for the host to recognize the mode.
+For transmitted commands, the port data of the basic information string query is empty.
 
-Note: the source and destination addresses (CDBUS) and ports (CDNET) are swapped in the reply.
+In responses, the port data is a string. For example:
+"M: cdstep; S: 6f0089000350523250333420; SW: v5.1",
+whose hexadecimal representation is $\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 2e 31}}$.  
+(The string content is vendor-defined: `M` indicates the model, `S` the serial number, and `SW` the software version. In bootloader mode, `(bl)` is appended after `cdstep` to allow the host to identify the current mode.)
 
-This Info Query command is optional - users may also place version or ID info into registers (explained in the next section). However, using a string is more flexible and strongly recommended.
+Implementation of the Information String Query command in this section is optional (but recommended). Alternatively, version and related information may be provided in the register list described in the next section for host queries.
 
 
-## Register Read & Write
+## Register Read & Write #05
 
 Similar to protocols like MODBUS, CDNET also supports a register map for configuration, control, and device status queries.
 
 In CDNET, register addresses are actual memory offsets. For example, a uint32_t variable at address 0x0124 occupies 0x0124 to 0x0127.
 
-The port number (or command ID) for register access is 5. The CDNET user payload format is:
+The port number (or command ID) for register access is 05. The CDNET user payload format is:
 
 ```
 read:       0x00, offset_16, len_8   | return [0x00, data]
@@ -89,53 +74,23 @@ There are three subcommands:
 
 Example: Read a uint32_t at 0x0124 (multiple registers can also be accessed at once):
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 06} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{00 \{ } 24 01 \{ } 04} \{ }
-\color{#58d68d}{60 a0}}$
+![_p5_read](https://github.com/user-attachments/assets/a0d6d05e-1be1-475d-9080-0e91c79f562f)
 
-Breakdown:  
- - $\texttt{\color{#5dade2}{40}}$ = source port (or command sequence ID)
- - $\texttt{\color{#5dade2}{05}}$ = destination port (main command)
- - $\texttt{\color{#af7ac5}{00}}$ = subcommand: read
- - $\texttt{\color{#af7ac5}{24 01}}$ = address: 0x0124
- - $\texttt{\color{#af7ac5}{04}}$ = read 4 bytes
- - $\texttt{\color{#58d68d}{60 a0}}$ = CRC
-
-Response:
-
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 07} \{ }
-\color{#5dade2}{05 40} \{ }
-\color{#af7ac5}{00} \{ }
-\color{#af7ac5}{04 03 02 01} \{ }
-\color{#58d68d}{3f 87}}$
-
- - $\texttt{\color{#af7ac5}{00}}$ = no error (The high bits typically signal global errors like over-temperature, while the low 4 bits reflect command-specific errors)
- - $\texttt{\color{#af7ac5}{04 03 02 01}}$ = value: 0x01020304
-
-Note: CDBUS source/destination addresses and CDNET ports are swapped in the reply.
-
+ - $\color{#5dade2}{①}$：Destination port is function port 05
+ - $\color{#af7ac5}{②}$：Subcommand read
+ - $\color{#af7ac5}{③}$：Target register address 0x0124
+ - $\color{#af7ac5}{④}$：Read length: 4 bytes 
+ - $\color{#af7ac5}{⑤}$：0 indicates no error (the upper bits typically indicate global errors, such as device overtemperature, while the lower 4 bits indicate whether the current command failed)
+ - $\color{#af7ac5}{⑥}$：Returned register data is 0x01020304
 
 Example: Write 0x01020304 to 0x0124:
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 09} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } 24 01 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{59 4c}}$
+![_p5_write](https://github.com/user-attachments/assets/8cc8a98f-59bc-4d07-a682-f1b712fe6a96)
 
- - $\texttt{\color{#af7ac5}{20}}$ = subcommand: write
- - The data to write follows directly after register address 0x0124, with as many bytes as needed.
-
-Response:
-
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{34 40}}$
-
- - $\texttt{\color{#af7ac5}{00}}$ success, no error
- - No return data
+ - $\color{#af7ac5}{①}$：Subcommand write
+ - $\color{#af7ac5}{②}$：Target register address 0x0124
+ - $\color{#af7ac5}{③}$：Write variable-length data; here the data is 0x01020304
+ - $\color{#af7ac5}{④}$：0 indicates no error occurred
 
 Each device may define different registers, but common ones typically include settings like device address, baud rate, reset, and config save.
 
@@ -147,28 +102,14 @@ To rotate a stepper motor:
 
 1. Enable motor (write 1 to the state register):
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 06} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } b8 00 \{ } 01} \{ }
-\color{#58d68d}{6a dd}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{34 40}}$
+![_p5_eg1](https://github.com/user-attachments/assets/d469bd61-8ecb-4817-b1f3-513b8c2f8e3b)
 
 2. Write target position to tc_pos (trapezoidal motion profile), e.g., 0x01020304:
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 09} \{ }
-\color{#5dade2}{40 05} \{ } \color{#af7ac5}{20 \{ } a8 00 \{ } 04 03 02 01} \{ }
-\color{#58d68d}{7b 80}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 03} \{ }
-\color{#5dade2}{05 40} \{ } \color{#af7ac5}{00} \{ }
-\color{#58d68d}{34 40}}$
+![_p5_eg2](https://github.com/user-attachments/assets/257e33a7-43ad-4771-b16d-22eebcdadd7a)
 
 
-## Fast Register Read/Write
+## Fast Register Read/Write #06
 
 For applications like motor control where parameters such as target position, speed, and acceleration need to be updated frequently, it's inefficient to include the register address in every command. Instead, we can predefine the target registers for fast access, allowing we to send only the data (e.g., position or speed).
 
@@ -189,6 +130,27 @@ write_multi:  [data_w0, data_w1, data_w2 ...] | return [data_r]
 Optional behaviors:
  - If bit 4 of the original port number is 0, the packet is treated as a write; if 1, it's a write_multi.
  - If bit 3 is 1, no response is sent.
+
+Single-axis target position and speed write command example:
+
+![_p6_write](https://github.com/user-attachments/assets/4329eb40-f85a-4ba7-b565-697b2f2e0886)
+
+ - $\color{#5dade2}{①}$：Destination port is function port 06
+ - $\color{#af7ac5}{②}$：Written target position 0x00020000
+ - $\color{#af7ac5}{③}$：Written target speed 0x00010000
+ - $\color{#af7ac5}{④}$：Returned motor error flags (this field is also optional and configurable)
+ - $\color{#af7ac5}{⑤}$：Actual position 0x00020042
+ - $\color{#af7ac5}{⑥}$：Actual speed 0x00010087
+
+Dual-axis target position and speed write command example:
+
+![_p6_write_multi](https://github.com/user-attachments/assets/738bfb70-0fa1-4b1d-a7dd-dc5f97688528)
+
+ - $\color{#58d68d}{①}$：Destination address is a broadcast or multicast address (broadcast address is fixed as 0xff; any other address may be used as a multicast address)
+ - $\color{#5dade2}{②}$：When bit 4 of the source port is set, the packet is a write_multi command containing multi-axis data
+ - $\color{#af7ac5}{③}$：Target position and target speed of the first axis
+ - $\color{#af7ac5}{④}$：Target position and target speed of the second axis
+ - $\color{#af7ac5}{⑤⑥⑦}$：The response format is the same as the single-axis packet (all responses use unicast addresses; in this example, the two axes have addresses 0x01 and 0x02, respectively)
 
 
 ## IAP Firmware Upgrade
