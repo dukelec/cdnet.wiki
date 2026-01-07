@@ -95,7 +95,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
 
-![_p5_eg2](https://github.com/user-attachments/assets/119e6981-ca2d-44cd-8faa-2b35ac71d9b0)
+![_p5_eg2](https://github.com/user-attachments/assets/bfc8e9a3-0c29-4d77-a20b-4b64a04569d8)
 
 
 ## 寄存器快速读写 #06
