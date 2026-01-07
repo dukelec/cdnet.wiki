@@ -10,7 +10,7 @@
 
 CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令：
 
-![p1](https://github.com/user-attachments/assets/cb0e5815-29dd-4384-8169-a2b21ddf3d14)
+![_p1](https://github.com/user-attachments/assets/67c2953e-ae30-4051-8c02-d976b9fc424c)
 
  - $\color{#58d68d}{①}$：原地址
  - $\color{#58d68d}{②}$：目标地址
