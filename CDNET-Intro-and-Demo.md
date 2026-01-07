@@ -17,7 +17,7 @@ For example, here is a full command to query the device's info string (M denotes
  - $\color{#5dade2}{④}$：Source port
  - $\color{#5dade2}{⑤}$：Destination port
  - $\color{#58d68d}{⑥}$：CRC check (Modbus CRC; header included)
- - $\color{#af7ac5}{⑦}$：Port data
+ - $\color{#af7ac5}{⑦}$：Port data (CDNET payload)
 
 #### Address Description
 
@@ -57,7 +57,7 @@ Similar to protocols like MODBUS, CDNET also supports a register map for configu
 
 In CDNET, register addresses are actual memory offsets. For example, a uint32_t variable at address 0x0124 occupies 0x0124 to 0x0127.
 
-The port number (or command ID) for register access is 05. The CDNET user payload format is:
+The port number (or command ID) for register access is 05. The CDNET payload format is:
 
 ```
 read:       0x00, offset_16, len_8   | return [0x00, data]
@@ -115,7 +115,7 @@ This feature is optional and not required for applications that don’t need hig
 
 The target registers for fast read/write can be hardcoded or configured in advance using standard register access (see previous section). For example, the qxchg settings (short for quick exchange) allow configuration of multiple non-contiguous registers for simultaneous read/write.
 
-The port number (or command ID) for fast register read/write is 6. The CDNET user data format is as follows:
+The port number (or command ID) for fast register read/write is 6. The CDNET payload format is as follows:
 
 ```
 write:        [data_w]                        | return [data_r]
@@ -153,7 +153,7 @@ Dual-axis target position and speed write command example:
 
 ## IAP Firmware Upgrade #08
 
-The port number (or command ID) for flash operations is 08. The CDNET user data format is as follows:
+The port number (or command ID) for flash operations is 08. The CDNET payload format is as follows:
 
 ```
 erase:   0x2f, addr_32, len_32  | return [0x00] on success
@@ -228,7 +228,7 @@ The debug print target port number is 9. Example data packet:
 
 In addition to serial printing, waveform visualization is often needed to debug motor control loops (e.g., current, speed, and position loops).
 
-The target port number for waveform reporting is 0x0A. The CDNET user data format is:
+The target port number for waveform reporting is 0x0A. The CDNET payload format is:
 
 ```
 report type 0:   x, d1,d2,d3, d1,d2,d3 ...
@@ -271,7 +271,7 @@ The two packets include 6 groups of data total:
 
 ## CDCAM Image Reporting Format #10
 
-The target port number for image reporting is 0x10. The CDNET user data format is:
+The target port number for image reporting is 0x10. The CDNET payload format is:
 
 ```
 report:   [data]
@@ -287,7 +287,7 @@ Bits [5:4]: Fragment type:
 
 Bits [3:0]: packet index (starting from 0, incrementing by 1)
 
-The host reconstructs a full JPEG image by concatenating data from one first packet, zero or more middle packets, and one last packet.
+The host sequentially concatenates the data from a first packet, multiple middle packets, and a last packet to reconstruct a JPG image (or another image format).
 
 Writing 1 to the capture register returns one JPEG image. Writing 255 triggers continuous image streaming; writing 0 again stops the stream.
 
@@ -297,7 +297,7 @@ Image file upload example:
 
  - $\color{#5dade2}{①}$：Source port
  - $\color{#5dade2}{②}$：Destination port is function port 0x10
- - $\color{#af7ac5}{③}$：JPG file content
+ - $\color{#af7ac5}{③}$：JPG or other image file content
 
 
 ## More Resources
