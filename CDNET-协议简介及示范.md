@@ -195,13 +195,13 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 读 crc 校验示范：
 
-![_p8_crc](https://github.com/user-attachments/assets/426e91c1-115d-45cc-833b-5eab1e1b8b4a)
+![_p8_crc](https://github.com/user-attachments/assets/79bc50df-13ab-4519-be8d-a485e95695c2)
 
  - $\color{#af7ac5}{①}$：子命令 crc 校验
  - $\color{#af7ac5}{②}$：校验地址 0x08006000
  - $\color{#af7ac5}{③}$：校验数据长度
  - $\color{#af7ac5}{④}$：表示没有错误发生
- - $\color{#af7ac5}{⑥}$：校验值，数据 `01 02 03 04 05 06 07 08` 的 crc 为 0xcfb0
+ - $\color{#af7ac5}{⑤}$：校验值，数据 `01 02 03 04 05 06 07 08` 的 crc 为 0xcfb0
 
 
 ## 调试打印 #09
