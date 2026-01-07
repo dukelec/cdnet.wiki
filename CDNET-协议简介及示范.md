@@ -16,7 +16,7 @@ CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 
  - $\color{#5dade2}{④}$：原端口
  - $\color{#5dade2}{⑤}$：目标端口
  - $\color{#58d68d}{⑥}$：CRC 校验（校验算法为 Modbus CRC，包头也参与校验）
- - $\color{#af7ac5}{⑦}$：端口数据
+ - $\color{#af7ac5}{⑦}$：端口数据（CDNET payload 数据）
 
 #### 地址说明
 
@@ -54,7 +54,7 @@ CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 
 
 CDNET 的寄存器默认是真实的地址偏移，譬如 0x0124 地址有一个 uint32_t 类型的变量，那么 0x0124 ~ 0x0127（包含）都属于这个变量。
 
-寄存器读写的端口号（或命令号）是 05，CDNET 用户数据区的定义如下：
+寄存器读写的端口号（或命令号）是 05，CDNET payload 数据的定义如下：
 
 ```
 read:       0x00, offset_16, len_8   | return [0x00, data]
@@ -106,7 +106,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 快速读写的目标寄存器地址可以通过代码写死，或者通过上一小节的寄存器读写功能来提前配置（譬如上图 qxchg 相关配置，可以配置同时读写不连续的寄存器，qxchg 为 quick exchange 的缩写）。
 
-寄存器快速读写 的端口号（或命令号）是 06，CDNET 用户数据区的定义如下：
+寄存器快速读写 的端口号（或命令号）是 06，CDNET payload 数据的定义如下：
 
 ```
 write:        [data_w]                        | return [data_r]
@@ -145,7 +145,7 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 
 ## IAP 固件升级 #08
 
-Flash 操作的 端口号（或命令号）是 08，CDNET 用户数据区的定义如下：
+Flash 操作的 端口号（或命令号）是 08，CDNET payload 数据的定义如下：
 
 ```
 erase:   0x2f, addr_32, len_32  | return [0x00] on success
@@ -220,7 +220,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 除了串口打印，我们往往还要显示波形数据，以调试电机三环等参数。
 
-波形调试 的目标端口号为 0x0a, CDNET 用户数据区的定义如下：
+波形调试 的目标端口号为 0x0a, CDNET payload 数据定义如下：
 
 ```
 report type 0:   x, d1,d2,d3, d1,d2,d3 ...
@@ -262,7 +262,7 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 
 ## CDCAM 图片上报格式 #10
 
-图片上报 的目标端口号为 0x10, CDNET 用户数据区的定义如下：  
+图片上报 的目标端口号为 0x10, CDNET payload 数据的定义如下：  
 （0x10 及之后的端口通常为不同应用的特定协议，同一个端口号对于不同类型设备定义也可不同，小于 0x10 的端口为较为通用的协议。）
 
 ```
@@ -273,7 +273,7 @@ report:   [data]
  - [5:4]: FRAGMENT: 00: 保留, 01: 首包, 10: 中间包, 11: 尾包
  - [3:0]: cnt, 对应第一个分包为 0，后续分包每次加 1.
 
-主机按顺序，把接收到的一个首包、多个中间包、一个尾包的 data 拼接起来，即为一张 jpg 图片。
+主机按顺序，把接收到的一个首包、多个中间包、一个尾包的 data 拼接起来，即为一张 jpg 图片（或其它图片格式）。
 
 寄存器 `capture` 写 1 返回单张 jpg 图片，写 255 连续返回 jpg 图片，再次写 0 停止返回新图。
 
@@ -283,7 +283,7 @@ report:   [data]
 
  - $\color{#5dade2}{①}$：原端口
  - $\color{#5dade2}{②}$：目标端口为功能端口 0x10
- - $\color{#af7ac5}{③}$：jpg 文件内容
+ - $\color{#af7ac5}{③}$：jpg 等图片文件内容
 
 ## 更多资料
 
