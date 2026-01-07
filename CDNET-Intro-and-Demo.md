@@ -277,7 +277,7 @@ The target port number for image reporting is 0x10. The CDNET payload format is:
 report:   [data]
 ```
 
-Port format:
+Source port format:
 
 Bits [5:4]: Fragment type:
  - 00: reserved
