@@ -239,8 +239,8 @@ The lower 4 bits of the port number specify the waveform index. For example, ind
 
 x is the timestamp for the waveform, used as the X-axis on the plot. For example, with a 20kHz current loop, x increments by 1 each loop cycle.
 
- - Type 0 reports are used for fixed-interval data. The first x value corresponds to the first data group, and subsequent x values are inferred using a constant step.
- - Type 1 reports are used for variable-interval data. Each group of data includes its own x value.
+ - Type 0 reports are used for fixed-period data. The first x value corresponds to the first data group, and subsequent x values are inferred using a constant step.
+ - Type 1 reports are used for variable-period data. Each group of data includes its own x value.
 
 The report type and the structure of each data group are configured on the host side; the command itself carries no such metadata. The reported data can be hardcoded in MCU firmware or configured via register read/write.
 
