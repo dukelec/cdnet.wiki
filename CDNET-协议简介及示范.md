@@ -211,17 +211,10 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 打印调试上报的目标端口号为 9，完整数据包示范：
 
-$\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 37} \{ }
-\color{#5dade2}{40 09} \{ }
-\color{#af7ac5}{44 3a 20 61 64 63 20 63 61}}$  
-$\texttt{\color{#af7ac5}{6c 69 3a 20 61 62 20 31 36 36 35 20 31 35 36 38}}$  
-$\texttt{\color{#af7ac5}{2c 20 63 61 20 31 36 30 38 20 31 36 36 34 2c 20}}$  
-$\texttt{\color{#af7ac5}{63 62 20 31 36 30 38 20 31 35 36 38} \{ } \color{#58d68d}{00 d2}}$
+![_p9_dbg](https://github.com/user-attachments/assets/8be5b471-04db-42bc-afdd-2712793bf08e)
 
-9 号端口无回复包。
-
-上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
+ - $\color{#5dade2}{①}$：目标端口为功能端口 09
+ - $\color{#af7ac5}{②}$：上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
 
 
 ## 波形调试 #0a
@@ -248,19 +241,12 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 
 完整数据包示范，连续上报两个 type 0 数据包：
 
-$\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 13} \{ }
-\color{#5dade2}{40 0a} \{ }
-\color{#af7ac5}{02 00 \{ } \{ } 04 03 02 01 \{ } 24}}$  
-$\texttt{\color{#af7ac5}{05 03 02 01 \{ } 22 \{ } 06 03 02 01 \{ } 21} \{ } \color{#58d68d}{e2 1f}}$
+![_pa_plot](https://github.com/user-attachments/assets/ced82770-4efe-4f79-a2f2-b34e78086cd9)
 
-$\texttt{TX:}$  
-$\texttt{\color{#58d68d}{fe 00 13} \{ }
-\color{#5dade2}{40 0a} \{ }
-\color{#af7ac5}{08 00 \{ } \{ } 07 03 02 01 \{ } 20}}$  
-$\texttt{\color{#af7ac5}{09 03 02 01 \{ } 1f \{ } 0a 03 02 01 \{ } 1e} \{ } \color{#58d68d}{06 4f}}$
-
-示范中，index 为 0，x 值是 uint16_t 型的数据，每组数据之间 x 值差值为 2，每组中有两个数据，第一个数据为 int32_t 型，譬如表示当前位置，第二个数据为 uint8_t 型，譬如表示某个电压值。
+ - $\color{#5dade2}{①}$：原端口号低 4 位存放波形号 index, 此例 index 为 0
+ - $\color{#5dade2}{②}$：目标端口为功能端口 0a
+ - $\color{#af7ac5}{③}$：x 值是 uint16_t 型的数据，此例每组数据之间 x 值差值为 2
+ - $\color{#af7ac5}{④⑤⑥}$：每组中有两个数据，第一个数据为 int32_t 型，譬如表示当前位置，第二个数据为 uint8_t 型，譬如表示某个电压值
 
 那么以上两个数据包，总共包含 6 组数据，列为表格如下：  
 （为了方便演示，命令中的数据组数才故意存放比较少。）
