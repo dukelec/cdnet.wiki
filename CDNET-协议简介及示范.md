@@ -164,24 +164,44 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 此命涉及的 flash 数据默认是没有加密的，如果需要加密，协议可以不变，或者增加加密版的子命令。
 
-擦除命令示范，擦除从 0x08006000 开始，长度 0x00000800 (2KBytes):
+擦除命令示范：
 
-![p8_erase](https://github.com/user-attachments/assets/335c18e2-d92e-4f62-90bf-303bf1876479)
+![_p8_erase](https://github.com/user-attachments/assets/fce397f5-7bbb-4359-94a8-dbb3c34bb752)
 
-写数据示范，写 0x01 ~ 0x08 共 8 字节数据到地址 0x08006000（IAP 升级通常读写 128 字节）：
+ - $\color{#5dade2}{①}$：目标端口为功能端口 08
+ - $\color{#af7ac5}{②}$：子命令擦除
+ - $\color{#af7ac5}{③}$：擦除地址 0x08006000
+ - $\color{#af7ac5}{④}$：长度 0x00000800 (2KBytes)
+ - $\color{#af7ac5}{⑤}$：表示没有错误发生
 
-![p8_write](https://github.com/user-attachments/assets/2bdc524e-877f-467a-9279-ab650d7e0ba6)
+写数据示范：
+
+![_p8_write](https://github.com/user-attachments/assets/147c795f-2891-41cb-9305-209d8b0d131b)
+
+ - $\color{#af7ac5}{①}$：子命令写数据
+ - $\color{#af7ac5}{②}$：写地址 0x08006000
+ - $\color{#af7ac5}{③}$：写入 0x01 ~ 0x08 共 8 字节数据（IAP 升级通常读写 128 字节）
+ - $\color{#af7ac5}{④}$：表示没有错误发生
 
 读数据示范：
 
-![p8_read](https://github.com/user-attachments/assets/15344357-ae21-45a8-895c-e5139e84924f)
+![_p8_read](https://github.com/user-attachments/assets/f6d062bf-a122-4bb7-a193-50a1b98360c0)
+
+ - $\color{#af7ac5}{①}$：子命令读数据
+ - $\color{#af7ac5}{②}$：读地址 0x08006000
+ - $\color{#af7ac5}{③}$：读数据长度
+ - $\color{#af7ac5}{④}$：表示没有错误发生
+ - $\color{#af7ac5}{⑤}$：读到 0x01 ~ 0x08 共 8 字节数据
 
 读 crc 校验示范：
 
-![p8_crc](https://github.com/user-attachments/assets/cb9cfe34-f6d0-4636-b57b-660cb01ebcf4)
+![_p8_crc](https://github.com/user-attachments/assets/426e91c1-115d-45cc-833b-5eab1e1b8b4a)
 
-
-数据 `01 02 03 04 05 06 07 08` 的 crc 为 0xcfb0
+ - $\color{#af7ac5}{①}$：子命令 crc 校验
+ - $\color{#af7ac5}{②}$：校验地址 0x08006000
+ - $\color{#af7ac5}{③}$：校验数据长度
+ - $\color{#af7ac5}{④}$：表示没有错误发生
+ - $\color{#af7ac5}{⑥}$：校验值，数据 `01 02 03 04 05 06 07 08` 的 crc 为 0xcfb0
 
 
 ## 调试打印 #09
