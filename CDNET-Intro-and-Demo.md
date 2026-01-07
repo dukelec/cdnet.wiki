@@ -115,15 +115,15 @@ This feature is optional and not required for applications that don’t need hig
 
 The target registers for fast read/write can be hardcoded or configured in advance using standard register access (see previous section). For example, the qxchg settings (short for quick exchange) allow configuration of multiple non-contiguous registers for simultaneous read/write.
 
-The port number (or command ID) for fast register read/write is 6. The CDNET payload format is as follows:
+The port number (or command ID) for fast register read/write is 06. The CDNET payload format is as follows:
 
 ```
 write:        [data_w]                        | return [data_r]
 write_multi:  [data_w0, data_w1, data_w2 ...] | return [data_r]
 ```
 
- - write: Sends data to the predefined write registers. Returns predefined read data (e.g., error flags, encoder position, bus voltage). If the command fails, an empty response is returned.
- - write_multi: Used for multi-axis writes. Each device extracts its portion of the data based on predefined offset and length. The behavior is the same as write.
+ - `write`: Sends data to the predefined write registers. Returns predefined read data (e.g., error flags, encoder position, bus voltage). If the command fails, an empty response is returned.
+ - `write_multi`: Used for multi-axis writes. Each device extracts its portion of the data based on predefined offset and length. The behavior is the same as write.
 
 Optional behaviors:
  - If bit 4 of the original port number is 0, the packet is treated as a write; if 1, it's a write_multi.
@@ -216,7 +216,7 @@ Read CRC check example:
 Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging. In such cases, debug logs can be sent over the user serial interface. The user application should either tolerate or disable such output.  
 (Alternatively, a filter can be added between the host MCU and the target device to route debug messages to a separate debugging tool.)
 
-The debug print target port number is 9. Example data packet:
+The debug print target port number is 09. Example data packet:
 
 ![_p9_dbg](https://github.com/user-attachments/assets/82197f80-54a1-4afe-a931-45760b67046d)
 
@@ -224,11 +224,11 @@ The debug print target port number is 9. Example data packet:
  - $\color{#af7ac5}{②}$：Reports the string `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"`, whose hexadecimal representation is $\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
 
 
-## Waveform Debugging #09
+## Waveform Debugging #0a
 
 In addition to serial printing, waveform visualization is often needed to debug motor control loops (e.g., current, speed, and position loops).
 
-The target port number for waveform reporting is 0x0A. The CDNET payload format is:
+The target port number for waveform reporting is 0x0a. The CDNET payload format is:
 
 ```
 report type 0:   x, d1,d2,d3, d1,d2,d3 ...
