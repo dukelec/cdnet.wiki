@@ -10,7 +10,7 @@
 
 CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令：
 
-![_p1](https://github.com/user-attachments/assets/67c2953e-ae30-4051-8c02-d976b9fc424c)
+![_p1](https://github.com/user-attachments/assets/0eaf7582-34b8-448d-9dc8-11cdae19943f)
 
  - $\color{#58d68d}{①}$：原地址
  - $\color{#58d68d}{②}$：目标地址
@@ -67,7 +67,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 譬如，读 0x0124 所在的 uint32_t 类型的变量的完整命令如下（也可以一次性读写多个寄存器）：
 
-![p5_read](https://github.com/user-attachments/assets/f824f38b-3346-416b-b3b7-61dd3656fbbf)
+![_p5_read](https://github.com/user-attachments/assets/5b84e171-f7ed-4c60-b589-cb49d6f6b686)
 
  - $\color{#5dade2}{①}$：目标端口为功能端口 05
  - $\color{#af7ac5}{②}$：子命令 read
@@ -78,7 +78,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
-![p5_write](https://github.com/user-attachments/assets/84f6db20-0ad5-47eb-92b7-6b164752bcc1)
+![_p5_write](https://github.com/user-attachments/assets/3c9159a2-4660-4625-b8d6-d9848e8d68cc)
 
  - $\color{#af7ac5}{①}$：子命令 write
  - $\color{#af7ac5}{②}$：目标寄存器地址 0x0124
@@ -92,11 +92,11 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
 
-![_p5_eg1](https://github.com/user-attachments/assets/c759691a-5b89-4d5a-a233-267a6700f1ff)
+![_p5_eg1](https://github.com/user-attachments/assets/3917dcd6-7d02-45e6-aa58-752eb867ed9a)
 
 再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
 
-![_p5_eg2](https://github.com/user-attachments/assets/c306a761-b48a-4c11-88d3-25873512735e)
+![_p5_eg2](https://github.com/user-attachments/assets/74b9456a-dac3-4a26-bed5-c105ad6223ae)
 
 
 ## 寄存器快速读写 #06
@@ -124,37 +124,24 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 
 单轴目标位置和速度设定命令示范：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 fe 0a} \{ }
-\color{#5dade2}{40 06} \{ } \color{#af7ac5}{00 00 02 00 \{ } 00 00 01 00} \{ }
-\color{#58d68d}{a1 e3}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{fe 00 0b} \{ }
-\color{#5dade2}{06 40} \{ } \color{#af7ac5}{00 \{ } 42 00 02 00 \{ } 87 00 01 00} \{ }
-\color{#58d68d}{00 97}}$
+![_p6_write](https://github.com/user-attachments/assets/7ff066b8-f136-47d5-a0bd-082eb0c7c47f)
 
-写入位置 0x00020000、写入速度 0x00010000
-
-返回电机错误标志 0x00、真实位置 0x00020042、真实速度 0x00010087（电机错误标志也是普通可以配置的内容，不是必选，也不一定要放在开头）
+ - $\color{#5dade2}{①}$：目标端口为功能端口 06
+ - $\color{#af7ac5}{②}$：写入位置 0x00020000
+ - $\color{#af7ac5}{③}$：写入速度 0x00010000
+ - $\color{#af7ac5}{④}$：返回电机错误标志 0x00（电机错误标志也是普通可以配置的内容，不是必选，也不一定要放在开头）
+ - $\color{#af7ac5}{⑤}$：真实位置 0x00020042
+ - $\color{#af7ac5}{⑥}$：真实速度 0x00010087
 
 两轴目标位置和速度设定命令示范：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{00 ff 12} \{ }
-\color{#5dade2}{50 06} \{ } \color{#af7ac5}{00 00 02 00 \{ } 00 00 01 00 \{ } \{ } 00 00 06 00 \{ } 00 00 05 00} \{ }
-\color{#58d68d}{05 fa}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{01 00 0b} \{ }
-\color{#5dade2}{06 50} \{ } \color{#af7ac5}{00 \{ } 42 00 02 00 \{ } 87 00 01 00} \{ }
-\color{#58d68d}{fe fd}}$  
-$\texttt{RX:}$
-$\texttt{\color{#58d68d}{02 00 0b} \{ }
-\color{#5dade2}{06 50} \{ } \color{#af7ac5}{00 \{ } 36 00 06 00 \{ } 89 00 05 00} \{ }
-\color{#58d68d}{fa 85}}$
+![_p6_write_multi](https://github.com/user-attachments/assets/924a34b2-a8e2-472d-bcc6-24f16a2dee38)
 
-多轴命令的目标地址通常为广播或组播地址（可以自行指定任意地址为组播地址，广播地址固定为 0xff）。
-
-回复都是单播地址。示范中多轴命令的两个轴的地址分别为 0x01 和 0x02.
+ - $\color{#58d68d}{①}$：目标地址为广播地址或组播地址（可以自行指定任意地址为组播地址，广播地址固定为 0xff）
+ - $\color{#5dade2}{②}$：原端口号 bit4 为 1 时, 数据包为 write_multi 含多轴数据
+ - $\color{#af7ac5}{③}$：第一个轴的目标位置和目标速度
+ - $\color{#af7ac5}{④}$：第二个轴的目标位置和目标速度
+ - $\color{#af7ac5}{⑤⑥⑦}$：返回内容和单轴数据包相同（回复都是单播地址。示范中的两个轴的地址分别为 0x01 和 0x02）
 
 
 ## IAP 固件升级 #08
