@@ -32,16 +32,16 @@ In responses, the source and destination addresses are swapped. For broadcast or
 
 The MSB of both the source port and destination port is fixed to 0 (corresponding to Level 0 simplified communication).
 
-For transmitted commands, the source port is a temporary port (default ≥ 0x40) and may change for each transmission.  
+For commands, the source port is a temporary port (default ≥ 0x40) and may change for each transmission.  
 (To reduce protocol overhead, some function ports select different behaviors based on certain bits of the temporary port; see the description of each function port for details.)
 
-For transmitted commands, the destination port is a function port (default < 0x40). For example, port 01 corresponds to the information string query function.
+For commands, the destination port is a function port (default < 0x40). For example, port 01 corresponds to the information string query function.
 
 In responses, the source and destination ports are swapped.
 
 #### Port Data
 
-For transmitted commands, the port data of the basic information string query is empty.
+For commands, the port data of the basic information string query is empty.
 
 In responses, the port data is a string. For example:
 "M: cdstep; S: 6f0089000350523250333420; SW: v5.1",
