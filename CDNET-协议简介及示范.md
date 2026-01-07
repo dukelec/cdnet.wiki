@@ -10,7 +10,7 @@
 
 CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 的数据存放，譬如下面是一条字符串信息查询的完整命令：
 
-![_p1](https://github.com/user-attachments/assets/0eaf7582-34b8-448d-9dc8-11cdae19943f)
+![_p1](https://github.com/user-attachments/assets/9aadc511-9e6f-4f01-b9fc-cc970e43b286)
 
  - $\color{#58d68d}{①}$：原地址
  - $\color{#58d68d}{②}$：目标地址
@@ -67,7 +67,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 譬如，读 0x0124 所在的 uint32_t 类型的变量的完整命令如下（也可以一次性读写多个寄存器）：
 
-![_p5_read](https://github.com/user-attachments/assets/5b84e171-f7ed-4c60-b589-cb49d6f6b686)
+![_p5_read](https://github.com/user-attachments/assets/64e729b5-0b01-432a-bbef-3e09eb09a9a3)
 
  - $\color{#5dade2}{①}$：目标端口为功能端口 05
  - $\color{#af7ac5}{②}$：子命令 read
@@ -78,7 +78,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
 
-![_p5_write](https://github.com/user-attachments/assets/3c9159a2-4660-4625-b8d6-d9848e8d68cc)
+![_p5_write](https://github.com/user-attachments/assets/fff801f0-6af2-431b-b54b-91bf8d0ab9ad)
 
  - $\color{#af7ac5}{①}$：子命令 write
  - $\color{#af7ac5}{②}$：目标寄存器地址 0x0124
@@ -92,11 +92,11 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
 
-![_p5_eg1](https://github.com/user-attachments/assets/3917dcd6-7d02-45e6-aa58-752eb867ed9a)
+![_p5_eg1](https://github.com/user-attachments/assets/a8c07dae-6637-4131-8202-f1d67ba2f7d7)
 
 再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
 
-![_p5_eg2](https://github.com/user-attachments/assets/74b9456a-dac3-4a26-bed5-c105ad6223ae)
+![_p5_eg2](https://github.com/user-attachments/assets/119e6981-ca2d-44cd-8faa-2b35ac71d9b0)
 
 
 ## 寄存器快速读写 #06
@@ -124,7 +124,7 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 
 单轴目标位置和速度设定命令示范：
 
-![_p6_write](https://github.com/user-attachments/assets/7ff066b8-f136-47d5-a0bd-082eb0c7c47f)
+![_p6_write](https://github.com/user-attachments/assets/6dd6ab90-5431-4887-a4c2-d46722d92da7)
 
  - $\color{#5dade2}{①}$：目标端口为功能端口 06
  - $\color{#af7ac5}{②}$：写入位置 0x00020000
@@ -135,7 +135,7 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 
 两轴目标位置和速度设定命令示范：
 
-![_p6_write_multi](https://github.com/user-attachments/assets/b722b0e1-97ee-48d9-8472-a4052bb1d3f6)
+![_p6_write_multi](https://github.com/user-attachments/assets/ba32ba53-3e2e-4611-af70-f38e45505f30)
 
  - $\color{#58d68d}{①}$：目标地址为广播地址或组播地址（广播地址固定为 0xff, 可以指定其它任意地址为组播地址）
  - $\color{#5dade2}{②}$：原端口号 bit4 为 1 时, 数据包为含多轴数据的 write_multi 命令
@@ -166,7 +166,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 擦除命令示范：
 
-![_p8_erase](https://github.com/user-attachments/assets/fce397f5-7bbb-4359-94a8-dbb3c34bb752)
+![_p8_erase](https://github.com/user-attachments/assets/6b31084d-8f05-4dce-8210-f27e689c0080)
 
  - $\color{#5dade2}{①}$：目标端口为功能端口 08
  - $\color{#af7ac5}{②}$：子命令擦除
@@ -176,7 +176,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 写数据示范：
 
-![_p8_write](https://github.com/user-attachments/assets/147c795f-2891-41cb-9305-209d8b0d131b)
+![_p8_write](https://github.com/user-attachments/assets/754e10fe-bc11-4765-a6c1-3943e8a8fa52)
 
  - $\color{#af7ac5}{①}$：子命令写数据
  - $\color{#af7ac5}{②}$：写地址 0x08006000
@@ -185,7 +185,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 读数据示范：
 
-![_p8_read](https://github.com/user-attachments/assets/f6d062bf-a122-4bb7-a193-50a1b98360c0)
+![_p8_read](https://github.com/user-attachments/assets/1b34fe54-05fe-4cef-895c-2c7d9baf268f)
 
  - $\color{#af7ac5}{①}$：子命令读数据
  - $\color{#af7ac5}{②}$：读地址 0x08006000
@@ -195,7 +195,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 读 crc 校验示范：
 
-![_p8_crc](https://github.com/user-attachments/assets/79bc50df-13ab-4519-be8d-a485e95695c2)
+![_p8_crc](https://github.com/user-attachments/assets/797867b1-c005-4adb-8bbc-67378a4d0f3f)
 
  - $\color{#af7ac5}{①}$：子命令 crc 校验
  - $\color{#af7ac5}{②}$：校验地址 0x08006000
@@ -211,7 +211,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 打印调试上报的目标端口号为 9，完整数据包示范：
 
-![_p9_dbg](https://github.com/user-attachments/assets/8be5b471-04db-42bc-afdd-2712793bf08e)
+![_p9_dbg](https://github.com/user-attachments/assets/82197f80-54a1-4afe-a931-45760b67046d)
 
  - $\color{#5dade2}{①}$：目标端口为功能端口 09
  - $\color{#af7ac5}{②}$：上报 `"D: adc cali: ab 1665 1568, ca 1608 1664, cb 1608 1568"` 这样一个字符串，字符串的十六进制数据为 $\texttt{\color{#af7ac5}{44 3a 20 61 ... 36 38}}$.
@@ -241,7 +241,7 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 
 完整数据包示范，连续上报两个 type 0 数据包：
 
-![_pa_plot](https://github.com/user-attachments/assets/ced82770-4efe-4f79-a2f2-b34e78086cd9)
+![_pa_plot](https://github.com/user-attachments/assets/763ecf3f-1c98-433a-ad72-d33e78f64fbc)
 
  - $\color{#5dade2}{①}$：原端口号低 4 位存放波形号 index, 此例 index 为 0
  - $\color{#5dade2}{②}$：目标端口为功能端口 0a
@@ -259,21 +259,6 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 | 0x0008     | 0x01020307    | 0x20 |
 | 0x000a     | 0x01020309    | 0x1f |
 | 0x000c     | 0x0102030a    | 0x1e |
-
-
-对应 CDBUS_GUI 工具的 设备配置文件中的波形设置格式为：
-
-```
-{
-  "fmt": "H2.iB",
-  "label": ["N", "position", "voltage"]
-}
-```
-
-其中 H 表示 x 轴的数据类型为 uint16_t, H 后面有数字表示 report type 为 0，数字 2 表示每组数据的 x 间隔为 2.  
-小数点后面为每组数据的定义，其中 i 表示第一个数据为 int32_t 型，B 表示第二个数据为 uint8_t 型。  
-最后的 N, position, voltage 分别为 x 轴的数据名称，以及每组中数据的名称。  
-数据类型的字母表示法参见 python struct 库文档中的 format characters 定义。
 
 
 ## CDCAM 图片上报格式 #10
@@ -295,27 +280,7 @@ report:   [data]
 
 图片文件上报示范：
 
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{fe 00 fd} \{ }
-\color{#5dade2}{50 10} \{ }
-\color{#af7ac5}{xx xx xx xx …… xx} \{ }
-\color{#58d68d}{xx xx}}$  
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{fe 00 fd} \{ }
-\color{#5dade2}{61 10} \{ }
-\color{#af7ac5}{xx xx xx xx …… xx} \{ }
-\color{#58d68d}{xx xx}}$  
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{fe 00 fd} \{ }
-\color{#5dade2}{62 10} \{ }
-\color{#af7ac5}{xx xx xx xx …… xx} \{ }
-\color{#58d68d}{xx xx}}$  
-……  
-$\texttt{TX:}$
-$\texttt{\color{#58d68d}{fe 00 xx} \{ }
-\color{#5dade2}{7x 10} \{ }
-\color{#af7ac5}{xx xx xx xx …… xx} \{ }
-\color{#58d68d}{xx xx}}$
+![_p10_pic](https://github.com/user-attachments/assets/16dae1e2-1cda-4eff-92d5-7dad7a521155)
 
 
 ## 更多资料
