@@ -256,8 +256,8 @@ Below is an example of two consecutive type-0 report packets:
  - $\color{#5dade2}{②}$：Destination port is function port 0a
  - $\color{#af7ac5}{③}$：x values are uint16_t; in this example, the difference between consecutive x values is 2
  - $\color{#af7ac5}{④⑤⑥}$：Each group includes:
-  * One int32_t value (e.g., position)
-  * One uint8_t value (e.g., voltage)
+   * One int32_t value (e.g., position)
+   * One uint8_t value (e.g., voltage)
 
 The two packets include 6 groups of data total:
 
