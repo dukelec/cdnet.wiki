@@ -19,7 +19,7 @@ For example, here is a full command to query the device's info string (M denotes
  - $\color{#58d68d}{⑥}$：CRC check (Modbus CRC; header included)
  - $\color{#af7ac5}{⑦}$：Port data (CDNET payload)
 
-#### Address Description
+#### Address Description:
 
 All addresses except the broadcast address ff are normal unicast addresses.
 (If multicast is used, any normal address may be assigned as a multicast address.)
@@ -28,7 +28,7 @@ In all examples in this document, the host address defaults to 00, and the devic
 
 In responses, the source and destination addresses are swapped. For broadcast or multicast packets, the response source address is the responder’s unicast address.
 
-#### Port Description
+#### Port Description:
 
 The MSB of both the source port and destination port is fixed to 0 (corresponding to Level 0 simplified communication).
 
@@ -39,7 +39,7 @@ For commands, the destination port is a function port (default < 0x40). For exam
 
 In responses, the source and destination ports are swapped.
 
-#### Port Data
+#### Port Data:
 
 For commands, the port data of the basic information string query is empty.
 
@@ -70,18 +70,18 @@ There are three subcommands:
  - read_dft – read default value
  - write – write value (optional: if bit7 of write is set, no response is returned)
 
-Example: Read a uint32_t at 0x0124 (multiple registers can also be accessed at once):
+#### Read Example:
 
 ![_p5_read](https://github.com/user-attachments/assets/a0d6d05e-1be1-475d-9080-0e91c79f562f)
 
  - $\color{#5dade2}{①}$：Destination port is function port 05
  - $\color{#af7ac5}{②}$：Subcommand read
  - $\color{#af7ac5}{③}$：Target register address 0x0124
- - $\color{#af7ac5}{④}$：Read length: 4 bytes 
+ - $\color{#af7ac5}{④}$：Read length: 4 bytes (multiple registers can also be accessed at once)
  - $\color{#af7ac5}{⑤}$：0 indicates no error (the upper bits typically indicate global errors, such as device overtemperature, while the lower 4 bits indicate whether the current command failed)
  - $\color{#af7ac5}{⑥}$：Returned register data is 0x01020304
 
-Example: Write 0x01020304 to 0x0124:
+#### Write Example:
 
 ![_p5_write](https://github.com/user-attachments/assets/8cc8a98f-59bc-4d07-a682-f1b712fe6a96)
 
@@ -89,6 +89,8 @@ Example: Write 0x01020304 to 0x0124:
  - $\color{#af7ac5}{②}$：Target register address 0x0124
  - $\color{#af7ac5}{③}$：Write variable-length data; here the data is 0x01020304
  - $\color{#af7ac5}{④}$：0 indicates no error occurred
+
+#### Register Map Example:
 
 Each device may define different registers, but common ones typically include settings like device address, baud rate, reset, and config save.
 
@@ -129,7 +131,7 @@ Optional behaviors:
  - If bit 4 of the original port number is 0, the packet is treated as a write; if 1, it's a write_multi.
  - If bit 3 is 1, no response is sent.
 
-Single-axis target position and speed write command example:
+#### Single-axis target position and speed write command example:
 
 ![_p6_write](https://github.com/user-attachments/assets/4329eb40-f85a-4ba7-b565-697b2f2e0886)
 
@@ -140,7 +142,7 @@ Single-axis target position and speed write command example:
  - $\color{#af7ac5}{⑤}$：Actual position 0x00020042
  - $\color{#af7ac5}{⑥}$：Actual speed 0x00010087
 
-Dual-axis target position and speed write command example:
+#### Dual-axis target position and speed write command example:
 
 ![_p6_write_multi](https://github.com/user-attachments/assets/738bfb70-0fa1-4b1d-a7dd-dc5f97688528)
 
@@ -171,7 +173,7 @@ In addition to firmware updates, this command can also be used to read or write 
 
 The flash data involved in this command can be either plaintext or encrypted.
 
-Erase command example:
+#### Erase command example:
 
 ![_p8_erase](https://github.com/user-attachments/assets/6b31084d-8f05-4dce-8210-f27e689c0080)
 
@@ -181,7 +183,7 @@ Erase command example:
  - $\color{#af7ac5}{④}$：Length 0x00000800 (2 KBytes)
  - $\color{#af7ac5}{⑤}$：0 indicates no error occurred
 
-Write data example:
+#### Write data example:
 
 ![_p8_write](https://github.com/user-attachments/assets/754e10fe-bc11-4765-a6c1-3943e8a8fa52)
 
@@ -190,7 +192,7 @@ Write data example:
  - $\color{#af7ac5}{③}$：Writing 8 bytes of data 0x01 ~ 0x08 (IAP upgrades usually read/write 128 bytes at one time)
  - $\color{#af7ac5}{④}$：0 indicates no error occurred
 
-Read data example:
+#### Read data example:
 
 ![_p8_read](https://github.com/user-attachments/assets/1b34fe54-05fe-4cef-895c-2c7d9baf268f)
 
@@ -200,7 +202,7 @@ Read data example:
  - $\color{#af7ac5}{④}$：0 indicates no error occurred
  - $\color{#af7ac5}{⑤}$：Read data: 0x01 ~ 0x08 (8 bytes)
 
-Read CRC check example:
+#### Read CRC example:
 
 ![_p8_crc](https://github.com/user-attachments/assets/797867b1-c005-4adb-8bbc-67378a4d0f3f)
 
@@ -216,7 +218,7 @@ Read CRC check example:
 Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging. In such cases, debug logs can be sent over the user serial interface. The user application should either tolerate or disable such output.  
 (Alternatively, a filter can be added between the host MCU and the target device to route debug messages to a separate debugging tool.)
 
-The debug print target port number is 09. Example data packet:
+#### The debug print target port number is 09. Example data packet:
 
 ![_p9_dbg](https://github.com/user-attachments/assets/82197f80-54a1-4afe-a931-45760b67046d)
 
@@ -244,8 +246,8 @@ x is the timestamp for the waveform, used as the X-axis on the plot. For example
 
 The report type and the structure of each data group are configured on the host side; the command itself carries no such metadata. The reported data can be hardcoded in MCU firmware or configured via register read/write.
 
+#### Example:
 
-#### Example
 Below is an example of two consecutive type-0 report packets:
 
 ![_pa_plot](https://github.com/user-attachments/assets/763ecf3f-1c98-433a-ad72-d33e78f64fbc)
@@ -291,7 +293,7 @@ The host sequentially concatenates the data from a first packet, multiple middle
 
 Writing 1 to the capture register returns one JPEG image. Writing 255 triggers continuous image streaming; writing 0 again stops the stream.
 
-Image file upload example:
+#### Image file upload example:
 
 ![_p10_pic](https://github.com/user-attachments/assets/16dae1e2-1cda-4eff-92d5-7dad7a521155)
 
