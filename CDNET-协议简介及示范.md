@@ -18,7 +18,7 @@ CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 
  - $\color{#58d68d}{⑥}$：CRC 校验（校验算法为 Modbus CRC，包头也参与校验）
  - $\color{#af7ac5}{⑦}$：端口数据（CDNET payload 数据）
 
-#### 地址说明
+#### 地址说明：
 
 广播地址 ff 除外都是普通单播地址（如果有用到组播功能，可以指定任意普通地址为组播地址）。
 
@@ -26,7 +26,7 @@ CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 
 
 回包的时候，原地址和目标地址会交换，如果是广播/组播包，回包的原地址为回复者的单播地址。
 
-#### 端口说明
+#### 端口说明：
 
 原端口和目标端口的最高位都固定为 0（对应 Level 0 简化版通信）。
 
@@ -37,7 +37,7 @@ CDNET 协议是 CDBUS 协议的一种上层协议，CDNET 数据包做为 CDBUS 
 
 回包的时候，原端口和目标端口会交换。
 
-#### 端口数据
+#### 端口数据：
 
 对于下发的命令，字符串基础查询功能的端口数据为空。
 
@@ -64,18 +64,18 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 其中有 3 个子命令，分别为读寄存器当前值、读寄存器默认值、写寄存器。（可选：write 子命令最高位置 1 的话不回复。）
 
-譬如，读 0x0124 所在的 uint32_t 类型的变量的完整命令如下（也可以一次性读写多个寄存器）：
+#### 读寄存器示范：
 
 ![_p5_read](https://github.com/user-attachments/assets/64e729b5-0b01-432a-bbef-3e09eb09a9a3)
 
  - $\color{#5dade2}{①}$：目标端口为功能端口 05
  - $\color{#af7ac5}{②}$：子命令 read
  - $\color{#af7ac5}{③}$：目标寄存器地址 0x0124
- - $\color{#af7ac5}{④}$：读取 4 个字节长度
+ - $\color{#af7ac5}{④}$：读取 4 个字节长度（也可以一次性读写多个寄存器）
  - $\color{#af7ac5}{⑤}$：0 表示没有错误发生（通常高位用来指示是否有全局报错，譬如设备温度过高等，而低 4 位指示当前命令是否执行出错）
  - $\color{#af7ac5}{⑥}$：返回的寄存器的数据为 0x01020304
 
-写入 0x0124 寄存器，写入数据为 0x01020304 的命令示范：
+#### 写寄存器示范：
 
 ![_p5_write](https://github.com/user-attachments/assets/fff801f0-6af2-431b-b54b-91bf8d0ab9ad)
 
@@ -83,6 +83,8 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
  - $\color{#af7ac5}{②}$：目标寄存器地址 0x0124
  - $\color{#af7ac5}{③}$：写入不定长度数据，此处数据为 0x01020304
  - $\color{#af7ac5}{④}$：0 表示没有错误发生
+
+#### 寄存器列表示范：
 
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
 具体设备可以查看具体文档，或者通过上位机软件查看寄存器定义，譬如步进电机的寄存器列表如下：
@@ -121,7 +123,7 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
  - 原端口号 bit3 为 1 时，命令不回复。
 
 
-单轴目标位置和速度设定命令示范：
+#### 单轴目标位置和速度设定命令示范：
 
 ![_p6_write](https://github.com/user-attachments/assets/6dd6ab90-5431-4887-a4c2-d46722d92da7)
 
@@ -132,7 +134,7 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
  - $\color{#af7ac5}{⑤}$：真实位置 0x00020042
  - $\color{#af7ac5}{⑥}$：真实速度 0x00010087
 
-两轴目标位置和速度设定命令示范：
+#### 两轴目标位置和速度设定命令示范：
 
 ![_p6_write_multi](https://github.com/user-attachments/assets/ba32ba53-3e2e-4611-af70-f38e45505f30)
 
@@ -163,7 +165,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 此命涉及的 flash 数据可以是非加密的，也可以是加密过的。
 
-擦除命令示范：
+#### 擦除命令示范：
 
 ![_p8_erase](https://github.com/user-attachments/assets/6b31084d-8f05-4dce-8210-f27e689c0080)
 
@@ -173,7 +175,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{④}$：长度 0x00000800 (2KBytes)
  - $\color{#af7ac5}{⑤}$：0 表示没有错误发生
 
-写数据示范：
+#### 写数据示范：
 
 ![_p8_write](https://github.com/user-attachments/assets/754e10fe-bc11-4765-a6c1-3943e8a8fa52)
 
@@ -182,7 +184,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{③}$：写入 0x01 ~ 0x08 共 8 字节数据（IAP 升级通常读写 128 字节）
  - $\color{#af7ac5}{④}$：0 表示没有错误发生
 
-读数据示范：
+#### 读数据示范：
 
 ![_p8_read](https://github.com/user-attachments/assets/1b34fe54-05fe-4cef-895c-2c7d9baf268f)
 
@@ -192,7 +194,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{④}$：0 表示没有错误发生
  - $\color{#af7ac5}{⑤}$：读到 0x01 ~ 0x08 共 8 字节数据
 
-读 crc 校验示范：
+#### 读 crc 校验示范：
 
 ![_p8_crc](https://github.com/user-attachments/assets/797867b1-c005-4adb-8bbc-67378a4d0f3f)
 
@@ -208,7 +210,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 设备装好外壳通常不方便使用 串口打印 或者 jtag 调试，此时可以通过用户串口进行打印调试，用户程序需要不被此信息干扰，或者关闭此功能。  
 （也可以在用户主控和目标设备之间加一个过滤器，打印消息可以过滤并转发到另一台调试设备。）
 
-打印调试上报的目标端口号为 09，完整数据包示范：
+#### 打印调试上报的目标端口号为 09，完整数据包示范：
 
 ![_p9_dbg](https://github.com/user-attachments/assets/82197f80-54a1-4afe-a931-45760b67046d)
 
@@ -238,7 +240,7 @@ report type 1 用于非固定周期的上报，每组数据都要在开头跟一
 上报数据来源可以在 mcu 代码中写死，或者通过寄存器读写来配置。
 
 
-完整数据包示范，连续上报两个 type 0 数据包：
+#### 完整数据包示范，连续上报两个 type 0 数据包：
 
 ![_pa_plot](https://github.com/user-attachments/assets/763ecf3f-1c98-433a-ad72-d33e78f64fbc)
 
@@ -277,7 +279,7 @@ report:   [data]
 
 寄存器 `capture` 写 1 返回单张 jpg 图片，写 255 连续返回 jpg 图片，再次写 0 停止返回新图。
 
-图片文件上报示范：
+#### 图片文件上报示范：
 
 ![_p10_pic](https://github.com/user-attachments/assets/16dae1e2-1cda-4eff-92d5-7dad7a521155)
 
