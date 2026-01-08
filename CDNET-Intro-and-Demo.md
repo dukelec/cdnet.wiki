@@ -218,7 +218,7 @@ The flash data involved in this command can be either plaintext or encrypted.
 Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging. In such cases, debug logs can be sent over the user serial interface. The user application should either tolerate or disable such output.  
 (Alternatively, a filter can be added between the host MCU and the target device to route debug messages to a separate debugging tool.)
 
-#### Example data packet:
+#### Example:
 
 ![_p9_dbg](https://github.com/user-attachments/assets/82197f80-54a1-4afe-a931-45760b67046d)
 
