@@ -16,7 +16,7 @@ For example, here is a full command to query the device's info string (M denotes
  - $\color{#58d68d}{③}$：Packet length (excluding the first 3 bytes and the last 2-byte CRC)
  - $\color{#5dade2}{④}$：Source port
  - $\color{#5dade2}{⑤}$：Destination port
- - $\color{#58d68d}{⑥}$：CRC check (Modbus CRC; header included)
+ - $\color{#58d68d}{⑥}$：CRC (Modbus CRC; header included)
  - $\color{#af7ac5}{⑦}$：Port data (CDNET payload)
 
 #### Address Description:
