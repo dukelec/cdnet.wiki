@@ -168,10 +168,15 @@ There are four subcommands: erase, write, read, and CRC check. (Optional: if bit
 
 The CRC check is optional — the same result can be achieved by reading back all data and comparing it, though this is less efficient.
 
-The address used in these operations is the actual flash address. This command can be used in the bootloader to update the application firmware, or in the application to update the bootloader.  
+The address used in these operations is the actual flash address. 
 In addition to firmware updates, this command can also be used to read or write configuration data stored in flash.
 
 The flash data involved in this command can be either plaintext or encrypted.
+
+Typically, both the bootloader and the application firmware support this protocol, allowing you to upgrade the app from the bootloader, or upgrade the bootloader from the app.  
+You can enter the bootloader by writing 1 to the `reboot` register (2 enters the app). Alternatively, right after power-up, write 1 to the `keep_bl` register to keep the device in bootloader mode.  
+The current mode can be queried via the `Info String Query` command.
+
 
 #### Erase command example:
 
