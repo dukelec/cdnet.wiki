@@ -160,10 +160,13 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 
 其中校验接口可以不实现，可以通过读出全部数据比对来做校验，只是效率低一些。
 
-这里操作的地址是 flash 真实地址，用户可以在 bootloader 固件中，通过此命令更新 app 固件，或者是在 app 固件中更新 bootloader.  
-除了固件升级，此命令还可以用来读写 flash 中的配置表等数据。
+这里操作的地址是 flash 真实地址，除了固件升级，此命令还可以用来读写 flash 中的配置表等数据。
 
 此命涉及的 flash 数据可以是非加密的，也可以是加密过的。
+
+通常，bootloader 和 app 固件都支持该协议，可以在 bootloader 状态下升级 app，或者是在 app 状态下升级 bootloader.  
+可以通过往 reboot 寄存器写 1 指定进入 bootloader（写 2 进入 app）。也可以在刚上电的时候，往 keep_bl 寄存器写 1 让设备停留在 bootloader 模式。  
+当前模式可以通过 `信息字符串查询` 命令查询。
 
 #### 擦除命令示范：
 
