@@ -1,25 +1,18 @@
-Different devices - such as stepper motors, brushless motors, and vibratory bowl controllers - may use different protocols depending on their application. However, the underlying message format remains consistent.
+Different devices - such as stepper motors, brushless motors, and serial cameras - may use different protocols depending on their application. However, the underlying message format remains consistent.
 
 Two basic protocols recommended for all device types are: `Device Info Query` and `Register Read/Write`.
 
 Only Level 0 of the protocol is demonstrated here. Level 0 is sufficient for most common use cases.
 
-## Info String Query #01
+## Protocol Format
 
-The CDNET protocol is an upper-layer protocol built on CDBUS. CDNET packets are carried within CDBUS data frames.  
-For example, here is a full command to query the device's info string (M denotes the master, and S denotes the slave):
+This protocol uses little-endian mode. The format of the protocol is as follows:
 
-![_p1](https://github.com/user-attachments/assets/77567a50-b662-4377-bda2-dd1ae588c06f)
-
- - $\color{#58d68d}{①}$：Source address
- - $\color{#58d68d}{②}$：Destination address
- - $\color{#58d68d}{③}$：Packet length (excluding the first 3 bytes and the last 2-byte CRC)
- - $\color{#5dade2}{④}$：Source port
- - $\color{#5dade2}{⑤}$：Destination port
- - $\color{#58d68d}{⑥}$：CRC (Modbus CRC; header included)
- - $\color{#af7ac5}{⑦}$：Port data (CDNET payload)
+![_cdnet_l0](https://github.com/user-attachments/assets/1a38dce3-df36-43f2-a503-f0559491f835)
 
 #### Address Description:
+
+SRC_MAC is the sender's address, and DST_MAC is the receiver's address.
 
 All addresses except the broadcast address ff are normal unicast addresses.
 (If multicast is used, any normal address may be assigned as a multicast address.)
@@ -28,20 +21,49 @@ In all examples in this document, the host address defaults to 00, and the devic
 
 In responses, the source and destination addresses are swapped. For broadcast or multicast packets, the response source address is the responder’s unicast address.
 
+#### Length Description:
+
+LEN indicates the length of the following data (2–253 bytes), excluding the trailing CRC.
+
 #### Port Description:
+
+SRC_PORT is the source port, and DST_PORT is the destination port.
 
 The MSB of both the source port and destination port is fixed to 0 (corresponding to Level 0 simplified communication).
 
 For commands, the source port is a temporary port (default ≥ 0x40) and may change for each transmission.  
 (To reduce protocol overhead, some function ports select different behaviors based on certain bits of the temporary port; see the description of each function port for details.)
 
-For commands, the destination port is a function port (default < 0x40). For example, port 01 corresponds to the information string query function.
+For commands, the destination port is a function port (default < 0x40). See the definitions of the function port numbers.
 
 In responses, the source and destination ports are swapped.
 
+When a slave reports an event, it is equivalent to the slave sending a command to the master. The master usually does not respond.
+
 #### Port Data:
 
-For commands, the port data of the basic information string query is empty.
+PAYLOAD is the port data, with a length of 0–251 bytes (LEN - 2).
+
+#### CRC Checksum:
+
+The checksum uses the Modbus CRC algorithm. The header is included in the calculation.
+
+
+## Info String Query #01
+
+Basic String Query Function: Write an empty packet to function port 01. The data returned by this port is the string to be queried.
+
+Example of a complete command and response (M = Master, S = Slave):
+
+![_p1](https://github.com/user-attachments/assets/77567a50-b662-4377-bda2-dd1ae588c06f)
+
+ - $\color{#58d68d}{①}$：Source address
+ - $\color{#58d68d}{②}$：Destination address
+ - $\color{#58d68d}{③}$：Length
+ - $\color{#5dade2}{④}$：Source port
+ - $\color{#5dade2}{⑤}$：Destination port
+ - $\color{#58d68d}{⑥}$：CRC
+ - $\color{#af7ac5}{⑦}$：Port data
 
 In responses, the port data is a string. For example:
 "M: cdstep; S: 6f0089000350523250333420; SW: v5.1",
@@ -96,7 +118,7 @@ Each device may define different registers, but common ones typically include se
 
 You can check specific device documentation or view registers using the GUI tool. For example, here's the register map of a stepper motor:
 
-![p2](https://github.com/user-attachments/assets/bf2a1ec8-cdeb-43df-98e5-05018c263316)
+![_p5_gui](https://github.com/user-attachments/assets/c0a86db9-dbfd-46d3-a2d3-ddd286b3c96e)
 
 To rotate a stepper motor:
 
@@ -104,7 +126,7 @@ To rotate a stepper motor:
 
 ![_p5_eg1](https://github.com/user-attachments/assets/d469bd61-8ecb-4817-b1f3-513b8c2f8e3b)
 
-2. Write target position to tc_pos (tc: trapezoidal curve), e.g., 0x01020304:
+2. Write target position to tp_pos (tp: trapezoidal planner), e.g., 0x01020304:
 
 ![_p5_eg2](https://github.com/user-attachments/assets/bfc8e9a3-0c29-4d77-a20b-4b64a04569d8)
 
