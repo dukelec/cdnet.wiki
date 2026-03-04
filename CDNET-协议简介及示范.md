@@ -43,7 +43,7 @@ SRC_PORT 是源端口，DST_PORT 是目标端口。
 
 PAYLOAD 为端口数据，长度为 0 ~ 251 字节（LEN - 2）。
 
-#### CRC：
+#### CRC 校验：
 
 校验算法为 Modbus CRC，包头也参与校验。
 
