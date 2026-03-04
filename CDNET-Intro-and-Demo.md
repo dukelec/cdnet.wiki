@@ -65,7 +65,7 @@ Example of a complete command and response (M = Master, S = Slave):
  - $\color{#58d68d}{⑥}$：CRC
  - $\color{#af7ac5}{⑦}$：Port data
 
-In responses, the port data is a string. For example:
+In the response, the port data is a string. For example:
 "M: cdstep; S: 6f0089000350523250333420; SW: v5.1",
 whose hexadecimal representation is $\texttt{\color{#af7ac5}{4d 3a 20 63 64 ... 2e 31}}$.  
 (The string content is vendor-defined, e.g.: `M` indicates the model, `S` the serial number, and `SW` the software version. In bootloader mode, `(bl)` is appended after `cdstep` to allow the host to identify the current mode.)
