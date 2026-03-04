@@ -118,7 +118,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 
 ![_p5_eg1](https://github.com/user-attachments/assets/a8c07dae-6637-4131-8202-f1d67ba2f7d7)
 
-再往 tc_pos 写入目标位置即可（tc 是梯形加减速曲线的缩写），譬如写入 0x01020304：
+再往 tp_pos 写入目标位置即可（tp 是梯形速度规划的缩写），譬如写入 0x01020304：
 
 ![_p5_eg2](https://github.com/user-attachments/assets/bfc8e9a3-0c29-4d77-a20b-4b64a04569d8)
 
