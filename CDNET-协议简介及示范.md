@@ -220,7 +220,7 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
  - $\color{#af7ac5}{④}$：0 表示没有错误发生
  - $\color{#af7ac5}{⑤}$：读到 0x01 ~ 0x08 共 8 字节数据
 
-#### 读 crc 校验示范：
+#### 读 CRC 校验示范：
 
 ![_p8_crc](https://github.com/user-attachments/assets/797867b1-c005-4adb-8bbc-67378a4d0f3f)
 
