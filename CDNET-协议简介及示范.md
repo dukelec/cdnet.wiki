@@ -112,7 +112,7 @@ write:      0x20, offset_16 + [data] | return [0x00] on success
 不同设备的寄存器列表定义不同，不过开头基本相同，为设备地址设置、波特率、复位、保存配置等比较通用的操作。
 具体设备可以查看具体文档，或者通过上位机软件查看寄存器定义，譬如步进电机的寄存器列表如下：
 
-![p2](https://github.com/user-attachments/assets/28c738b2-f407-4227-90b8-433f8d7718a1)
+![_p5_gui](https://github.com/user-attachments/assets/d5ef8892-e7b2-4dfb-894e-2334d8b7e8f2)
 
 譬如使步进电机运转，先执行一次电机上电（state 寄存器写 1）：
 
