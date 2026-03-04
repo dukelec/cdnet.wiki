@@ -23,7 +23,7 @@ In responses, the source and destination addresses are swapped. For broadcast or
 
 #### Length Description:
 
-LEN indicates the length of the following data (2–253 bytes), excluding the trailing CRC.
+LEN indicates the length of the following data (2 ~ 253 bytes), excluding the trailing CRC.
 
 #### Port Description:
 
@@ -42,7 +42,7 @@ When a slave reports an event, it is equivalent to the slave sending a command t
 
 #### Port Data:
 
-PAYLOAD is the port data, with a length of 0–251 bytes (LEN - 2).
+PAYLOAD is the port data, with a length of 0 ~ 251 bytes (LEN - 2).
 
 #### CRC Checksum:
 
