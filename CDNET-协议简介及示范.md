@@ -157,7 +157,7 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
  - $\color{#af7ac5}{⑤}$：真实位置 0x00020042
  - $\color{#af7ac5}{⑥}$：真实速度 0x00010087
 
-#### 两轴目标位置和速度设定命令示范：
+#### 多轴目标位置和速度设定命令示范：
 
 ![_p6_write_multi](https://github.com/user-attachments/assets/ba32ba53-3e2e-4611-af70-f38e45505f30)
 
