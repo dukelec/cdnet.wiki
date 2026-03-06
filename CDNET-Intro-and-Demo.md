@@ -207,7 +207,7 @@ The current mode can be queried via the `Info String Query` command.
  - $\color{#5dade2}{①}$：Destination port is function port 08
  - $\color{#af7ac5}{②}$：Subcommand erase
  - $\color{#af7ac5}{③}$：Erase address 0x08006000
- - $\color{#af7ac5}{④}$：Length 0x00000800 (2 KBytes)
+ - $\color{#af7ac5}{④}$：Length 0x00000800 (2 KB)
  - $\color{#af7ac5}{⑤}$：0 indicates no error occurred
 
 #### Write data example:
