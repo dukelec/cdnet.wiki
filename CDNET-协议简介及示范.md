@@ -80,9 +80,9 @@ CDNET 的寄存器默认是真实的地址偏移，譬如 0x0124 地址有一个
 寄存器读写的端口号是 05，CDNET payload 数据的定义如下：
 
 ```
-read:       0x00, offset_16, len_8   | return [0x00, data]
-read_dft:   0x01, offset_16, len_8   | return [0x00, data]
-write:      0x20, offset_16 + [data] | return [0x00] on success
+read:       [0x00, offset_16, len_8]   | return [0x00, data]
+read_dft:   [0x01, offset_16, len_8]   | return [0x00, data]
+write:      [0x20, offset_16, data]    | return [0x00] on success
 ```
 
 其中有 3 个子命令，分别为读寄存器当前值、读寄存器默认值、写寄存器。（可选：write 子命令最高位置 1 的话不回复。）
@@ -173,10 +173,10 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 Flash 操作的 端口号是 08，CDNET payload 数据的定义如下：
 
 ```
-erase:   0x2f, addr_32, len_32  | return [0x00] on success
-write:   0x20, addr_32 + [data] | return [0x00] on success
-read:    0x00, addr_32, len_8   | return [0x00, data]
-cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
+erase:   [0x2f, addr_32, len_32]  | return [0x00] on success
+write:   [0x20, addr_32, data]    | return [0x00] on success
+read:    [0x00, addr_32, len_8]   | return [0x00, data]
+cal crc: [0x10, addr_32, len_32]  | return [0x00, crc_16] # modbus crc
 ```
 
 有 4 个子命令，分别是擦除、写入、读取、和校验。（可选：子命令最高位置 1 的话不回复。）
@@ -251,8 +251,8 @@ cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
 波形调试 的目标端口号为 0x0a, CDNET payload 数据定义如下：
 
 ```
-report type 0:   x, d1,d2,d3, d1,d2,d3 ...
-report type 1:   x,d1,d2,d3, x,d1,d2,d3 ...
+report type 0:   [x, d1,d2,d3, d1,d2,d3 ...]
+report type 1:   [x,d1,d2,d3, x,d1,d2,d3 ...]
 ```
 
 原端口号低 4 位存放波形号 index，譬如 0 号波形是电流环数据，1 号波形是速度环相关的数据，对应上位机不同的波形窗口。
