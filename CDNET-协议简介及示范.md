@@ -80,9 +80,9 @@ CDNET 的寄存器默认是真实的地址偏移，譬如 0x0124 地址有一个
 寄存器读写的端口号是 05，CDNET payload 数据的定义如下：
 
 ```
-read:       [0x00, offset_16, len_8]   | return [0x00, data]
-read_dft:   [0x01, offset_16, len_8]   | return [0x00, data]
-write:      [0x20, offset_16, data]    | return [0x00] on success
+read:     [0x00, offset_16, len_8] | return [0x00, data]
+read_dft: [0x01, offset_16, len_8] | return [0x00, data]
+write:    [0x20, offset_16, data]  | return [0x00] on success
 ```
 
 其中有 3 个子命令，分别为读寄存器当前值、读寄存器默认值、写寄存器。（可选：write 子命令最高位置 1 的话不回复。）
@@ -134,8 +134,8 @@ write:      [0x20, offset_16, data]    | return [0x00] on success
 寄存器快速读写 的端口号是 06，CDNET payload 数据的定义如下：
 
 ```
-write:        [data_w]                        | return [data_r]
-write_multi:  [data_w0, data_w1, data_w2 ...] | return [data_r]
+write:       [data_w]                        | return [data_r]
+write_multi: [data_w0, data_w1, data_w2 ...] | return [data_r]
 ```
 
 其中，write 为写入，内容为要写入的数据（支持不完整写入，譬如预定义了位置和速度，可以只写位置），返回提前定义好的要读取的数据，譬如返回错误状态寄存器、编码器位置、母线电压等数据（如果命令本身出错返回空包）。  
@@ -173,10 +173,10 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 Flash 操作的 端口号是 08，CDNET payload 数据的定义如下：
 
 ```
-erase:   [0x2f, addr_32, len_32]  | return [0x00] on success
-write:   [0x20, addr_32, data]    | return [0x00] on success
-read:    [0x00, addr_32, len_8]   | return [0x00, data]
-cal crc: [0x10, addr_32, len_32]  | return [0x00, crc_16] # modbus crc
+erase:   [0x2f, addr_32, len_32] | return [0x00] on success
+write:   [0x20, addr_32, data]   | return [0x00] on success
+read:    [0x00, addr_32, len_8]  | return [0x00, data]
+cal crc: [0x10, addr_32, len_32] | return [0x00, crc_16] # modbus crc
 ```
 
 有 4 个子命令，分别是擦除、写入、读取、和校验。（可选：子命令最高位置 1 的话不回复。）
@@ -251,8 +251,8 @@ cal crc: [0x10, addr_32, len_32]  | return [0x00, crc_16] # modbus crc
 波形调试 的目标端口号为 0x0a, CDNET payload 数据定义如下：
 
 ```
-report type 0:   [x, d1,d2,d3, d1,d2,d3 ...]
-report type 1:   [x,d1,d2,d3, x,d1,d2,d3 ...]
+report type 0: [x, d1,d2,d3, d1,d2,d3 ...]
+report type 1: [x,d1,d2,d3, x,d1,d2,d3 ...]
 ```
 
 原端口号低 4 位存放波形号 index，譬如 0 号波形是电流环数据，1 号波形是速度环相关的数据，对应上位机不同的波形窗口。
@@ -294,7 +294,7 @@ report type 1 用于非固定周期的上报，每组数据都要在开头加一
 （0x10 及之后的端口通常为不同应用的特定协议，同一个端口号对于不同类型设备定义也可不同，小于 0x10 的端口为较为通用的协议。）
 
 ```
-report:   [data]
+report: [data]
 ```
 
 原端口号的格式：
