@@ -75,7 +75,7 @@ Implementation of the Information String Query command in this section is option
 
 ## Register Read & Write #05
 
-Similar to protocols like MODBUS, CDNET also supports a register map for configuration, control, and device status queries.
+Similar to protocols like Modbus, CDNET also supports a register map for configuration, control, and device status queries.
 
 In CDNET, register addresses are actual memory offsets. For example, a uint32_t variable at address 0x0124 occupies 0x0124 to 0x0127.
 
