@@ -164,7 +164,7 @@ Optional behaviors:
  - $\color{#af7ac5}{⑤}$：Actual position 0x00020042
  - $\color{#af7ac5}{⑥}$：Actual speed 0x00010087
 
-#### Dual-axis target position and speed write command example:
+#### Multi-axis target position and speed write command example:
 
 ![_p6_write_multi](https://github.com/user-attachments/assets/738bfb70-0fa1-4b1d-a7dd-dc5f97688528)
 
