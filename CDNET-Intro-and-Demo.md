@@ -90,7 +90,7 @@ write:    [0x20, offset_16, data]  | return [0x00] on success
 There are three subcommands:
  - read – read current value
  - read_dft – read default value
- - write – write value (optional: if bit7 of write is set, no response is returned)
+ - write – write value (optional: no response if bit7 of write is set)
 
 #### Read Example:
 
@@ -151,7 +151,7 @@ write_multi: [data_w0, data_w1, data_w2 ...] | return [data_r]
 
 Optional behaviors:
  - If bit 4 of the original port number is 0, the packet is treated as a write; if 1, it's a write_multi.
- - If bit 3 is 1, no response is sent.
+ - If bit 3 is 1, no response.
 
 #### Single-axis position and speed write example:
 
@@ -186,7 +186,7 @@ read:    [0x00, addr_32, len_8]  | return [0x00, data]
 cal crc: [0x10, addr_32, len_32] | return [0x00, crc_16] # modbus crc
 ```
 
-There are four subcommands: erase, write, read, and CRC check. (Optional: if bit7 of the subcommand is set, no response will be sent.)
+There are four subcommands: erase, write, read, and CRC check. (No response if bit7 of the subcommand is set.)
 
 The CRC check is optional — the same result can be achieved by reading back all data and comparing it, though this is less efficient.
 
