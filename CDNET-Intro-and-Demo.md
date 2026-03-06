@@ -153,7 +153,7 @@ Optional behaviors:
  - If bit 4 of the original port number is 0, the packet is treated as a write; if 1, it's a write_multi.
  - If bit 3 is 1, no response is sent.
 
-#### Single-axis target position and speed write command example:
+#### Single-axis position and speed write example:
 
 ![_p6_write](https://github.com/user-attachments/assets/4329eb40-f85a-4ba7-b565-697b2f2e0886)
 
@@ -164,7 +164,7 @@ Optional behaviors:
  - $\color{#af7ac5}{⑤}$：Actual position 0x00020042
  - $\color{#af7ac5}{⑥}$：Actual speed 0x00010087
 
-#### Multi-axis target position and speed write command example:
+#### Multi-axis position and speed write example:
 
 ![_p6_write_multi](https://github.com/user-attachments/assets/738bfb70-0fa1-4b1d-a7dd-dc5f97688528)
 
