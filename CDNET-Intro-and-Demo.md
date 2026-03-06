@@ -82,9 +82,9 @@ In CDNET, register addresses are actual memory offsets. For example, a uint32_t 
 The port number for register access is 05. The CDNET payload format is:
 
 ```
-read:       0x00, offset_16, len_8   | return [0x00, data]
-read_dft:   0x01, offset_16, len_8   | return [0x00, data]
-write:      0x20, offset_16 + [data] | return [0x00] on success
+read:     [0x00, offset_16, len_8] | return [0x00, data]
+read_dft: [0x01, offset_16, len_8] | return [0x00, data]
+write:    [0x20, offset_16, data]  | return [0x00] on success
 ```
 
 There are three subcommands:
@@ -142,8 +142,8 @@ The target registers for fast read/write can be hardcoded or configured in advan
 The port number for fast register read/write is 06. The CDNET payload format is as follows:
 
 ```
-write:        [data_w]                        | return [data_r]
-write_multi:  [data_w0, data_w1, data_w2 ...] | return [data_r]
+write:       [data_w]                        | return [data_r]
+write_multi: [data_w0, data_w1, data_w2 ...] | return [data_r]
 ```
 
  - `write`: Sends data to the predefined write registers. Returns predefined read data (e.g., error flags, encoder position, bus voltage). If the command fails, an empty response is returned.
@@ -180,10 +180,10 @@ Optional behaviors:
 The port number for flash operations is 08. The CDNET payload format is as follows:
 
 ```
-erase:   0x2f, addr_32, len_32  | return [0x00] on success
-write:   0x20, addr_32 + [data] | return [0x00] on success
-read:    0x00, addr_32, len_8   | return [0x00, data]
-cal crc: 0x10, addr_32, len_32  | return [0x00, crc_16] # modbus crc
+erase:   [0x2f, addr_32, len_32] | return [0x00] on success
+write:   [0x20, addr_32, data]   | return [0x00] on success
+read:    [0x00, addr_32, len_8]  | return [0x00, data]
+cal crc: [0x10, addr_32, len_32] | return [0x00, crc_16] # modbus crc
 ```
 
 There are four subcommands: erase, write, read, and CRC check. (Optional: if bit7 of the subcommand is set, no response will be sent.)
@@ -260,8 +260,8 @@ In addition to serial printing, waveform visualization is often needed to debug 
 The target port number for waveform reporting is 0x0a. The CDNET payload format is:
 
 ```
-report type 0:   x, d1,d2,d3, d1,d2,d3 ...
-report type 1:   x,d1,d2,d3, x,d1,d2,d3 ...
+report type 0: [x, d1,d2,d3, d1,d2,d3 ...]
+report type 1: [x,d1,d2,d3, x,d1,d2,d3 ...]
 ```
 
 The lower 4 bits of the port number specify the waveform index. For example, index 0 might represent current loop data, and index 1 might represent speed loop data, corresponding to different waveform windows on the host side.
@@ -303,7 +303,7 @@ The two packets include 6 groups of data total:
 The target port number for image reporting is 0x10. The CDNET payload format is:
 
 ```
-report:   [data]
+report: [data]
 ```
 
 Source port format:
