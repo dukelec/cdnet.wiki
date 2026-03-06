@@ -242,7 +242,8 @@ The current mode can be queried via the `Info String Query` command.
 
 ## Debug Printing #09
 
-Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging. In such cases, debug logs can be sent over the user serial interface. The user application should either tolerate or disable such output.  
+Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging.
+In such cases, debug logs can be sent over the user serial interface. The user application should tolerate such output or the feature should be turned off to avoid interference.  
 (Alternatively, a filter can be added between the host MCU and the target device to route debug messages to a separate debugging tool.)
 
 #### Example:
