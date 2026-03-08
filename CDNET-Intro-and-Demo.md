@@ -6,7 +6,7 @@ Only Level 0 of the protocol is demonstrated here. Level 0 is sufficient for mos
 
 ## Protocol Format
 
-This protocol uses little-endian mode with an 8N1 UART configuration. The protocol format is as follows:
+This protocol uses little-endian mode with 8N1 UART configuration. The protocol format is as follows:
 
 ![_cdnet_l0](https://github.com/user-attachments/assets/1a38dce3-df36-43f2-a503-f0559491f835)
 
