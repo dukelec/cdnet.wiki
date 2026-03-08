@@ -31,10 +31,10 @@ SRC_PORT is the source port, and DST_PORT is the destination port.
 
 The MSB of both the source port and destination port is fixed to 0 (corresponding to Level 0 simplified communication).
 
-For commands, the source port is a temporary port (default ≥ 0x40) and may change for each transmission.  
+For commands:
+ - The source port is a temporary port (default ≥ 0x40) and may change for each transmission.  
 (To reduce protocol overhead, some function ports select different behaviors based on certain bits of the temporary port; see the description of each function port for details.)
-
-For commands, the destination port is a function port (default < 0x40). See the definitions of the function port numbers.
+ - The destination port is a function port (default < 0x40). See the definitions of the function port numbers.
 
 In responses, the source and destination ports are swapped.
 
