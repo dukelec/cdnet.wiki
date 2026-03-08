@@ -88,7 +88,7 @@ write:    [0x20, offset_16, data]  | return: [ret_8]
 write_nr: [0xa0, offset_16, data]  | no return
 ```
 
-There are 4 subcommands:
+There are four subcommands:
  - read – read current value
  - read_dft – read default value
  - write – write value
@@ -191,7 +191,7 @@ read:     [0x00, addr_32, len_8]  | return: [ret_8, data]
 cal_crc:  [0x10, addr_32, len_32] | return: [ret_8, crc_16] # modbus crc
 ```
 
-There are 5 subcommands: erase, write, write-no-response, read, and CRC check.
+There are five subcommands: erase, write, write-no-response, read, and CRC check.
 
 The CRC check is optional — the same result can be achieved by reading back all data and comparing it, though this is slower.
 
