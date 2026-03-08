@@ -260,7 +260,7 @@ Once the board is housed in the enclosure, using UART printing or JTAG debugging
 
 ## Waveform Debugging #0a
 
-In addition to serial printing, waveform visualization is often needed to debug motor control loops (e.g., current, speed, and position loops).
+In addition to debug printing, waveform visualization is often needed to debug motor control loops (e.g., current, speed, and position loops).
 
 The target port number for waveform reporting is 0x0a. The CDNET payload format is:
 
