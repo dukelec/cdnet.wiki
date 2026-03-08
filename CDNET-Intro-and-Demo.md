@@ -99,8 +99,8 @@ There are four subcommands:
  - write_nr – write without response
 
 Status code ret_8:
- - Bit 7: Set if a global error is present
- - Bit 6: Set if a global warning is present
+ - Bit 7: Set if any global error is present
+ - Bit 6: Set if any global warning is present
  - Bit [5:4]: Reserved, always 0
  - Bit [3:0]: Execution status of the current command:
    * 0: No error
@@ -213,8 +213,8 @@ In addition to firmware updates, this command can also be used to read or write 
 The flash data involved in this command can be either plaintext or encrypted.
 
 Status code ret_8:
- - Bit 7: Set if a global error is present
- - Bit 6: Set if a global warning is present
+ - Bit 7: Set if any global error is present
+ - Bit 6: Set if any global warning is present
  - Bit [5:4]: Reserved, always 0
  - Bit [3:0]: Execution status of the current command:
    * 0: No error
