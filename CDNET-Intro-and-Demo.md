@@ -141,7 +141,7 @@ For applications like motor control where parameters such as target position, sp
 
 This feature is optional and not required for applications that don’t need high-speed data exchange.
 
-The target registers for fast read/write can be hardcoded or configured via the register read/write function (e.g., the qxchg register, where qxchg stands for quick exchange).
+The target registers for fast read/write can be hardcoded or configured via register read/write (e.g., the qxchg register, where qxchg stands for quick exchange).
 
 The port number for fast register read/write is 06. The CDNET payload format is as follows:
 
