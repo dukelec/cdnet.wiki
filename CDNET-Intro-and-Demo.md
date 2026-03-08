@@ -193,7 +193,7 @@ cal_crc:  [0x10, addr_32, len_32] | return: [ret_8, crc_16] # modbus crc
 
 There are five subcommands: erase, write, write-no-response, read, and CRC check.
 
-The CRC check is optional — the same result can be achieved by reading back all data and comparing it, though this is slower.
+The CRC check is optional. Verification can also be done by reading back all data for comparison, though this is slower.
 
 The address used in these operations is the actual flash address. 
 In addition to firmware updates, this command can also be used to read or write configuration data stored in flash.
