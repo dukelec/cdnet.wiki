@@ -151,7 +151,7 @@ write_multi: [data_w0, data_w1, data_w2 ...] | return: [data_r]
 ```
 
  - `write`: Sends data to the predefined write registers. Returns predefined read data (e.g., error flags, encoder position, bus voltage). If the command fails, an empty response is returned.
- - `write_multi`: Used for multi-axis writes. Each device extracts its portion of the data based on predefined offset and length. The behavior is the same as write.
+ - `write_multi`: Used for multi-axis writes. Each device extracts its portion of the data based on predefined offset and length, then processes it according to the same rules as write. The returned data follows the same definition as write.
 
 Optional behaviors:
  - If bit 4 of the original port number is 0, the packet is treated as a write; if 1, it's a write_multi.
