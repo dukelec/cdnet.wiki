@@ -204,7 +204,7 @@ In addition to firmware updates, this command can also be used to read or write 
 
 The flash data involved in this command can be either plaintext or encrypted.
 
-Typically, both the bootloader and the application firmware support this protocol, allowing the app to be upgraded from the bootloader, or the bootloader to be upgraded from the app.  
+Typically, both the bootloader and the app firmware support this protocol, allowing the app to be upgraded from the bootloader, or the bootloader to be upgraded from the app.  
 The bootloader can be entered by writing 1 to the `reboot` register (2 enters the app). Alternatively, right after power-up, write 1 to the `keep_bl` register to keep the device in bootloader mode.  
 The current mode can be queried via the `Info String Query` command.
 
