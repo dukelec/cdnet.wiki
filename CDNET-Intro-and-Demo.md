@@ -276,7 +276,7 @@ x is the timestamp for the waveform, used as the X-axis on the plot. For example
  - Type 0 reports are used for fixed-period data. The first x value corresponds to the first data group, and subsequent x values are inferred using a constant step.
  - Type 1 reports are used for variable-period data. Each group of data includes its own x value.
 
-The report type and the structure of each data group are configured on the host side; the command itself carries no such metadata. The reported data can be hardcoded in MCU firmware or configured via register read/write.
+The report type and the structure of each data group are configured on the host side; the command itself carries no such metadata. The source of the reported data can be fixed in the MCU firmware or configured via register read/write.
 
 #### Example:
 
