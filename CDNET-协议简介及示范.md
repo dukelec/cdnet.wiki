@@ -80,12 +80,17 @@ CDNET 的寄存器默认是真实的地址偏移，譬如 0x0124 地址有一个
 寄存器读写的端口号是 05，CDNET payload 数据的定义如下：
 
 ```
-read:     [0x00, offset_16, len_8] | return [0x00, data]
-read_dft: [0x01, offset_16, len_8] | return [0x00, data]
-write:    [0x20, offset_16, data]  | return [0x00] on success
+read:     [0x00, offset_16, len_8] | return [ret_8, data]
+read_dft: [0x01, offset_16, len_8] | return [ret_8, data]
+write:    [0x20, offset_16, data]  | return [ret_8]
+write_nr: [0xa0, offset_16, data]  | no return
 ```
 
-其中有 3 个子命令，分别为读寄存器当前值、读寄存器默认值、写寄存器。（可选：write 子命令最高位置 1 的话不回复。）
+其中有 3 个子命令，分别为读寄存器当前值、读寄存器默认值、写寄存器。
+
+ - write 子命令最高位置 1 的话不回复（可选）。
+ - ret_8 为错误码，通常高位用来指示是否有全局报错，譬如设备温度过高等，而低 4 位指示当前命令是否执行出错。0x00 表示没有错误。
+
 
 #### 读寄存器示范：
 
@@ -95,7 +100,7 @@ write:    [0x20, offset_16, data]  | return [0x00] on success
  - $\color{#af7ac5}{②}$：子命令 read
  - $\color{#af7ac5}{③}$：目标寄存器地址 0x0124
  - $\color{#af7ac5}{④}$：读取 4 个字节长度（也可以一次性读写多个寄存器）
- - $\color{#af7ac5}{⑤}$：0 表示没有错误发生（通常高位用来指示是否有全局报错，譬如设备温度过高等，而低 4 位指示当前命令是否执行出错）
+ - $\color{#af7ac5}{⑤}$：0 表示没有错误发生
  - $\color{#af7ac5}{⑥}$：返回的寄存器的数据为 0x01020304
 
 #### 写寄存器示范：
@@ -173,10 +178,11 @@ write_multi 为多轴数据合并写入，每个设备从预先定义好的偏�
 Flash 操作的 端口号是 08，CDNET payload 数据的定义如下：
 
 ```
-erase:   [0x2f, addr_32, len_32] | return [0x00] on success
-write:   [0x20, addr_32, data]   | return [0x00] on success
-read:    [0x00, addr_32, len_8]  | return [0x00, data]
-cal crc: [0x10, addr_32, len_32] | return [0x00, crc_16] # modbus crc
+erase:    [0x2f, addr_32, len_32] | return [ret_8]
+write:    [0x20, addr_32, data]   | return [ret_8]
+write_nr: [0xa0, addr_32, data]   | no return
+read:     [0x00, addr_32, len_8]  | return [ret_8, data]
+cal_crc:  [0x10, addr_32, len_32] | return [ret_8, crc_16] # modbus crc
 ```
 
 有 4 个子命令，分别是擦除、写入、读取、和校验。（可选：子命令最高位置 1 的话不回复。）
