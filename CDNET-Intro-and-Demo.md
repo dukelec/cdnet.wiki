@@ -191,7 +191,7 @@ read:     [0x00, addr_32, len_8]  | return: [ret_8, data]
 cal_crc:  [0x10, addr_32, len_32] | return: [ret_8, crc_16] # modbus crc
 ```
 
-There are five subcommands: erase, write, write-no-response, read, and CRC check.
+There are five subcommands: erase, write, write without response, read, and CRC check.
 
 The CRC check is optional. Verification can also be done by reading back all data for comparison, though this is slower.
 
