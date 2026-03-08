@@ -82,15 +82,19 @@ In CDNET, register addresses are actual memory offsets. For example, a uint32_t 
 The port number for register access is 05. The CDNET payload format is:
 
 ```
-read:     [0x00, offset_16, len_8] | return [0x00, data]
-read_dft: [0x01, offset_16, len_8] | return [0x00, data]
-write:    [0x20, offset_16, data]  | return [0x00] on success
+read:     [0x00, offset_16, len_8] | return: [ret_8, data]
+read_dft: [0x01, offset_16, len_8] | return: [ret_8, data]
+write:    [0x20, offset_16, data]  | return: [ret_8]
+write_nr: [0xa0, offset_16, data]  | no return
 ```
 
-There are three subcommands:
+There are 4 subcommands:
  - read – read current value
  - read_dft – read default value
- - write – write value (optional: no response if bit7 of write is set)
+ - write – write value
+ - write_nr – write without response
+
+ret_8 is the error code. The high bits typically indicate global errors (e.g., device overtemperature), while the lower 4 bits indicate the execution status of the current command. 0x00 means no error.
 
 #### Read Example:
 
@@ -100,7 +104,7 @@ There are three subcommands:
  - $\color{#af7ac5}{②}$：Subcommand read
  - $\color{#af7ac5}{③}$：Target register address 0x0124
  - $\color{#af7ac5}{④}$：Read length: 4 bytes (multiple registers can also be accessed at once)
- - $\color{#af7ac5}{⑤}$：0 indicates no error (the upper bits typically indicate global errors, such as device overtemperature, while the lower 4 bits indicate whether the current command failed)
+ - $\color{#af7ac5}{⑤}$：0 indicates no error
  - $\color{#af7ac5}{⑥}$：Returned register data is 0x01020304
 
 #### Write Example:
@@ -142,8 +146,8 @@ The target registers for fast read/write can be hardcoded or configured via the 
 The port number for fast register read/write is 06. The CDNET payload format is as follows:
 
 ```
-write:       [data_w]                        | return [data_r]
-write_multi: [data_w0, data_w1, data_w2 ...] | return [data_r]
+write:       [data_w]                        | return: [data_r]
+write_multi: [data_w0, data_w1, data_w2 ...] | return: [data_r]
 ```
 
  - `write`: Sends data to the predefined write registers. Returns predefined read data (e.g., error flags, encoder position, bus voltage). If the command fails, an empty response is returned.
@@ -180,15 +184,16 @@ Optional behaviors:
 The port number for flash operations is 08. The CDNET payload format is as follows:
 
 ```
-erase:   [0x2f, addr_32, len_32] | return [0x00] on success
-write:   [0x20, addr_32, data]   | return [0x00] on success
-read:    [0x00, addr_32, len_8]  | return [0x00, data]
-cal crc: [0x10, addr_32, len_32] | return [0x00, crc_16] # modbus crc
+erase:    [0x2f, addr_32, len_32] | return: [ret_8]
+write:    [0x20, addr_32, data]   | return: [ret_8]
+write_nr: [0xa0, addr_32, data]   | no return
+read:     [0x00, addr_32, len_8]  | return: [ret_8, data]
+cal_crc:  [0x10, addr_32, len_32] | return: [ret_8, crc_16] # modbus crc
 ```
 
-There are four subcommands: erase, write, read, and CRC check. (No response if bit7 of the subcommand is set.)
+There are 5 subcommands: erase, write, write-no-response, read, and CRC check.
 
-The CRC check is optional — the same result can be achieved by reading back all data and comparing it, though this is less efficient.
+The CRC check is optional — the same result can be achieved by reading back all data and comparing it, though this is slower.
 
 The address used in these operations is the actual flash address. 
 In addition to firmware updates, this command can also be used to read or write configuration data stored in flash.
@@ -243,8 +248,8 @@ The current mode can be queried via the `Info String Query` command.
 ## Debug Printing #09
 
 Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging.
-In such cases, debug logs can be sent over the user serial interface. The user application should tolerate such output or the feature should be turned off to avoid interference.  
-(Alternatively, a filter can be added between the host MCU and the target device to route debug messages to a separate debugging tool.)
+In such cases, debug logs can be sent over the user serial interface. The user application should tolerate such output or the feature should be turned off to avoid interference (write 0 to the dbg_en register).  
+(Alternatively, a filter can be inserted between the user controller and the target device, so debug messages can be filtered and forwarded to another debugging device.)
 
 #### Example:
 
