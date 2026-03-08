@@ -98,7 +98,14 @@ There are four subcommands:
  - write – write value
  - write_nr – write without response
 
-ret_8 is the error code. The high bits typically indicate global errors (e.g., device overtemperature), while the lower 4 bits indicate the execution status of the current command. 0x00 means no error.
+Status code ret_8:
+ - Bit 7: Set if a global error is present
+ - Bit 6: Set if a global warning is present
+ - Bit [5:4]: Reserved, always 0
+ - Bit [3:0]: Execution status of the current command:
+   * 0: No error
+   * 1: Read/write error
+
 
 #### Read Example:
 
@@ -204,6 +211,14 @@ The address used in these operations is the actual flash address.
 In addition to firmware updates, this command can also be used to read or write configuration data stored in flash.
 
 The flash data involved in this command can be either plaintext or encrypted.
+
+Status code ret_8:
+ - Bit 7: Set if a global error is present
+ - Bit 6: Set if a global warning is present
+ - Bit [5:4]: Reserved, always 0
+ - Bit [3:0]: Execution status of the current command:
+   * 0: No error
+   * 1: Erase/write error
 
 Typically, both the bootloader and the app firmware support this protocol, allowing the app to be upgraded from the bootloader, or the bootloader to be upgraded from the app.  
 The bootloader can be entered by writing 1 to the `reboot` register (2 enters the app). Alternatively, right after power-up, write 1 to the `keep_bl` register to keep the device in bootloader mode.  
