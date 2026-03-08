@@ -203,7 +203,7 @@ cal_crc:  [0x10, addr_32, len_32] | return: [ret_8, crc_16] # modbus crc
  - $\color{#5dade2}{①}$：目标端口为功能端口 08
  - $\color{#af7ac5}{②}$：子命令擦除
  - $\color{#af7ac5}{③}$：擦除地址 0x08006000
- - $\color{#af7ac5}{④}$：长度 0x00000800 (2KBytes)
+ - $\color{#af7ac5}{④}$：长度 0x00000800 (2 KB)
  - $\color{#af7ac5}{⑤}$：0 表示没有错误发生
 
 #### 写数据示范：
