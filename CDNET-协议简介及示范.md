@@ -6,7 +6,7 @@
 
 ## 协议格式
 
-本协议是小端模式，协议的格式如下：
+本协议是小端模式，串口为 8N1 配置，协议的格式如下：
 
 ![_cdnet_l0](https://github.com/user-attachments/assets/bdbc21de-5492-4736-a912-5aeb57096519)
 
