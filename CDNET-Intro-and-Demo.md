@@ -29,7 +29,7 @@ LEN indicates the length of the following data (2 ~ 253 bytes), excluding the tr
 
 SRC_PORT is the source port, and DST_PORT is the destination port.
 
-The MSB of both the source port and destination port is fixed to 0 (corresponding to Level 0 simplified communication).
+The MSB of both the source port and destination port is fixed to 0 (corresponding to CDNET L0 simplified communication).
 
 For commands:
  - The source port is a temporary port (default ≥ 0x40) and may change for each transmission.  
