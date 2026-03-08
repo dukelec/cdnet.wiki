@@ -247,8 +247,7 @@ The current mode can be queried via the `Info String Query` command.
 
 ## Debug Printing #09
 
-Once the device is enclosed, it may no longer be convenient to use a physical UART port or JTAG for debugging.
-In such cases, debug logs can be sent over the user serial interface. The user application should tolerate such output or the feature should be turned off to avoid interference (write 0 to the dbg_en register).  
+Once the board is housed in the enclosure, using UART printing or JTAG debugging is usually inconvenient. In this case, debug messages can be sent via the user UART. The user application must tolerate these messages; otherwise, disable this feature by writing 0 to the dbg_en register.  
 (Alternatively, a filter can be inserted between the user controller and the target device, so debug messages can be filtered and forwarded to another debugging device.)
 
 #### Example:
