@@ -141,7 +141,8 @@ To rotate a stepper motor:
 
 ## Fast Register Read/Write #06
 
-For applications like motor control where parameters such as target position, speed, and acceleration need to be updated frequently, it's inefficient to include the register address in every command. Instead, we can predefine the target registers for fast access, allowing we to send only the data (e.g., position or speed).
+For applications such as motor control, where parameters like target position, speed, and acceleration need to be updated frequently, including the register address in every command is inefficient.
+Instead, target registers can be predefined for fast access, allowing only the data (e.g., position or speed) to be sent.
 
 This feature is optional and not required for applications that don’t need high-speed data exchange.
 
