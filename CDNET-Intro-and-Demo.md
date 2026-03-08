@@ -269,7 +269,7 @@ report type 0: [x, d1,d2,d3, d1,d2,d3 ...]
 report type 1: [x,d1,d2,d3, x,d1,d2,d3 ...]
 ```
 
-The lower 4 bits of the port number specify the waveform index. For example, index 0 might represent current loop data, and index 1 might represent speed loop data, corresponding to different waveform windows on the host side.
+The lower 4 bits of the source port number specify the waveform index. For example, index 0 might represent current loop data, and index 1 might represent speed loop data, corresponding to different waveform windows on the host side.
 
 x is the timestamp for the waveform, used as the X-axis on the plot. For example, with a 20kHz current loop, x increments by 1 each loop cycle.
 
