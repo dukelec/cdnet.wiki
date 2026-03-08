@@ -4,7 +4,7 @@ Two basic protocols recommended for all device types are: `Device Info Query` an
 
 Only Level 0 of the protocol is demonstrated here. Level 0 is sufficient for most common use cases.
 
-Products using CDNET typically use a fixed communication rate of 115200 bps for a short period after power-on, and then switch to the user-configured rate.
+Devices using CDNET typically use a fixed communication rate of 115200 bps for a short period after power-on, and then switch to the user-configured rate.
 If the configured rate is forgotten, connection can be restored during this initial period by using 115200 bps and broadcast address.
 
 
