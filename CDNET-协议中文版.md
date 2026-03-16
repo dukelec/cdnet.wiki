@@ -83,9 +83,10 @@ Header: 2 个字节。
 | 1    | 2 字节        |
 
 备注：
- - 先追加 `src_port` 字节，后追加 `dst_port` 字节
  - 2 字节端口的实现是可选的
- - 追加顺序：MULTI_NET & MULTICAST 的字节在前，PORT_SIZE 的字节在后
+ - 追加顺序：
+   * MULTI_NET & MULTICAST 的字节在前，PORT_SIZE 的字节在后
+   * `src_port` 的字节在前，`dst_port` 的字节在后
 
 
 ## 端口分配建议
