@@ -2,7 +2,9 @@ Rev2.0
 
 ## 1. Overview
 
-CDoC is the mapping specification for carrying the CDBUS / CDNET protocol over the CAN / CAN FD bus: the address and port fields of the CDNET frame header are mapped into the 29-bit extended CAN ID, and the port data is placed in the CAN data field. All function port definitions are identical to CDNET; please refer to the CDNET protocol document for them.
+CDoC is the mapping specification for carrying CDBUS frames over the CAN / CAN FD bus; any upper-layer protocol on top of CDBUS can be carried over CDoC.
+This document uses CDNET L0 as the example: the address and port fields of the CDNET frame header are mapped into the 29-bit extended CAN ID, and the port data is placed in the CAN data field.
+All function port definitions are identical to CDNET; please refer to the CDNET protocol document for them.
 
 Main characteristics of CDoC:
 
@@ -11,8 +13,6 @@ Main characteristics of CDoC:
 - Optional fragmentation: packets that do not fit in a single frame can be split across multiple frames.
 
 In all examples of this document, the master address is `00` and the device address is `fe`.
-
-This document only covers CDNET L0; CDNET L1 can be carried in the same way.
 
 
 ## 2. Mapping from CDNET to CDoC
