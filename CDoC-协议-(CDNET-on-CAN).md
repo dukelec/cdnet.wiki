@@ -2,7 +2,7 @@ Rev2.0
 
 ## 1. 简述
 
-CDoC 是将 CDNET 协议承载于 CAN / CAN FD 总线上的映射规范：CDNET 帧头中的地址、端口等字段映射到 CAN 的 29 位扩展 ID，端口数据放入 CAN 数据区。各功能端口的定义与 CDNET 完全一致，请另行参考 CDNET 协议文档。
+CDoC 是将 CDBUS / CDNET 协议承载于 CAN / CAN FD 总线上的映射规范：CDNET 帧头中的地址、端口等字段映射到 CAN 的 29 位扩展 ID，端口数据放入 CAN 数据区。各功能端口的定义与 CDNET 完全一致，请另行参考 CDNET 协议文档。
 
 CDoC 的主要特点：
 
