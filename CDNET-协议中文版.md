@@ -1,6 +1,6 @@
 # CDNET：面向 CDBUS 的可选高层协议
 
-协议状态: 稳定 [版本 v2.0]
+协议状态: 稳定 [版本 v2.1]
 
 CDBUS 包含 CDNET 数据包的帧格式如下：  
 `[src, dst, len] + [CDNET package] + [crc_l, crc_h]`  
@@ -133,10 +133,10 @@ Header: 2 个字节。
 ## CDNET 字符串地址格式
 
 ```
-           localhost      local link     unique local    multicast
+           localhost      local link     unique local    multicast (local net / cross net)
             10:00:00
 level0:                    00:NN:MM
-level1:                    80:NN:MM        a0:NN:MM       f0:MH:ML
+level1:                    80:NN:MM        a0:NN:MM       90:MH:ML / b0:MH:ML
 ```
 
 备注：
