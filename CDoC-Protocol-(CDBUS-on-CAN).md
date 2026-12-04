@@ -1,4 +1,4 @@
-Rev2.0
+Rev2.1
 
 ## 1. Overview
 
@@ -113,7 +113,7 @@ All fragments of one packet share the same SRC_MAC and DST_MAC; the receiver use
   - 00: first fragment
   - 01: middle fragment
   - 10: last fragment
-  - 11: abort the transfer (optional support)
+  - 11: reserved
 - bit[3:0] CNT: incrementing counter, +1 per fragment (modulo 16); the first fragment need not start from 0
 
 If the receiver detects a CNT discontinuity, a packet that is too large, or is temporarily unable to receive, it simply drops the packet without replying; recovery is left to the upper layer (e.g. timeout and retry). Read nibble-wise, the high digit of FRAG_ST is the fragment type and the low digit the counter, e.g. `00 11 12 23` means first, middle (CNT 1, 2), last (CNT 3).
